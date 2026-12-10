@@ -1,5 +1,5 @@
 /* worldapps.app: one dark system for every page.
-   Top LED field, header, home lineup and principles from the approved final home draft;
+   Top LED field, header, home lineup and principles from the approved home design;
    app pages, plans, FAQ and text pages built in the same system. Motion engine: /assets/site.js */
 @property --mx{syntax:'<length>';inherits:true;initial-value:0px}
 @property --my{syntax:'<length>';inherits:true;initial-value:0px}
@@ -7,7 +7,7 @@
   --bg:#0b0b0c;--cell:#121214;--card:#111113;--ink:#ededef;--soft:#a3a3a9;--mute:#8b8b92;
   --rule:rgba(255,255,255,.08);--rule2:rgba(255,255,255,.16);
   --g:80,208,138;--b:91,147,255;--r:242,98,158;--a:var(--g);
-  --edge:clamp(20px,5vw,64px);--max:1312px;--bar:32px;
+  --edge:clamp(20px,5vw,64px);--max:1312px;--bar:0px;
   --ease:cubic-bezier(.2,.8,.2,1);--enter:cubic-bezier(.22,1,.36,1);
   --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
@@ -26,8 +26,6 @@ img{display:block;max-width:100%;height:auto}
   padding-inline:max(var(--edge),env(safe-area-inset-left),env(safe-area-inset-right))}
 .mono{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
 
-.draft{position:relative;z-index:3;height:var(--bar);display:flex;align-items:center;justify-content:center;
-  background:#f3d34a;color:#1d1700;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 
 /* LED field: CSS blooms are the still fallback; the canvas paints over them */
 .matrix{--c:8px;position:absolute;top:var(--bar);left:0;right:0;height:74vh;height:74svh;min-height:520px;overflow:hidden;pointer-events:none;z-index:0;
