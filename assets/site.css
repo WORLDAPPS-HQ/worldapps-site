@@ -207,3 +207,17 @@ footer a:hover { color: var(--ink); }
 }
 .pending-shot strong { display: block; font-size: 1.0625rem; margin-bottom: 0.25rem; }
 .app-card .badge { position: absolute; top: 1.75rem; right: 1.75rem; }
+
+/* Phone screenshot on the app's tint, same radius and shadow family as .shot */
+.phone-stage {
+  margin: 0; aspect-ratio: 24 / 17; border-radius: var(--radius);
+  position: relative; overflow: hidden;
+  background: linear-gradient(160deg, var(--tint-1), var(--tint-2));
+}
+.phone-stage img {
+  position: absolute; top: 7%; left: 50%; transform: translateX(-50%);
+  height: 86%; width: auto; border-radius: 26px;
+  box-shadow: 0 0 0 6px #111, 0 24px 60px -20px rgba(20, 30, 50, .35);
+}
+.credit { font-size: 0.8125rem; color: var(--ink-3); margin: clamp(3rem, 6vw, 4rem) 0 0; }
+.credit a { color: inherit; }
