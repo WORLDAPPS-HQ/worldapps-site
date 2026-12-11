@@ -45,7 +45,9 @@
       R=Math.max(cols,rows*1.3);gl=[null,null,null];
       if(mode==='home'){
         var hb=d.querySelector('.top').getBoundingClientRect().bottom-b.top,
-            row=Math.abs(cards[0].getBoundingClientRect().top-cards[2].getBoundingClientRect().top)<4,gy=(hb+(w<640?60:52))/cell;
+            row=Math.abs(cards[0].getBoundingClientRect().top-cards[2].getBoundingClientRect().top)<4,gy=(hb+(w<640?150:200))/cell, /* icons sit ~150px lower than the header (owner 2026-12-11) */
+            h1=d.querySelector('.hero h1'),lim=h1?(h1.getBoundingClientRect().top-b.top-48)/cell-6:1e9; /* but stay clear of the headline */
+        gy=Math.max((hb+40)/cell+6,Math.min(gy,lim));
         for(i=0;i<3;i++){
           var q=cards[i].getBoundingClientRect(),cx=row?(q.left+q.width/2-b.left)/w:[.18,.5,.82][i];
           G[i][0]=cx;G[i][1]=(gy+[2,-3,4][i])/rows;
@@ -78,7 +80,7 @@
         for(y=0;y<P.length;y++)for(X=0;X<P[y].length;X++){
           var cx=ox+X,cy=oy+y;if(cx<0||cx>=cols||cy<0||cy>=rows)continue;i=cy*cols+cx;o=i*4;
           if(P[y][X]!='#')continue; /* leave unlit cells as the field draws them: no dark box */
-          L=lv*(.75+.25*jit[i])*fade(cy/rows);
+          L=lv*(.75+.25*jit[i])*Math.max(.9,fade(cy/rows)); /* icons keep their brightness lower in the field */
           a[o]=Math.max(a[o],18+col[0]*L);a[o+1]=Math.max(a[o+1],18+col[1]*L);a[o+2]=Math.max(a[o+2],20+col[2]*L);
         }
       }
