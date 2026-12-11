@@ -281,8 +281,16 @@
   (function(){
     var hh=function(i){i=Math.imul(i^(i>>>16),0x45d9f3b);i=Math.imul(i^(i>>>16),0x45d9f3b);return((i^(i>>>16))>>>0)/4294967296};
     var all=[];
-    each('.vis',function(v,n){
-      var host=v.closest('[data-led]'),a=COL[host?+host.dataset.led||0:0]||COL[0],
+    /* every screenshot card shares one 24:17 frame; images far from that ratio sit inside it (.fit) on LED cells */
+    each('.shot',function(s){
+      if(s.classList.contains('ba'))return;
+      var im=s.querySelector('img'),w=im&&+im.getAttribute('width'),h=im&&+im.getAttribute('height');
+      if(w&&h&&(w/h<1.3||w/h>1.75))s.classList.add('fit');
+    });
+    each('.vis,.phone-stage,.shot.fit',function(v,n){
+      var host=v.closest('[data-led],[data-spot]')||v,
+          av=(getComputedStyle(v).getPropertyValue('--a')||'').match(/\d+/g),
+          a=av&&av.length>=3?av.map(Number):(COL[+(v.closest('[data-led]')||{dataset:{}}).dataset.led||0]||COL[0]),
           cv=d.createElement('canvas'),g=cv.getContext&&cv.getContext('2d');
       if(!g)return;
       cv.className='vled';cv.setAttribute('aria-hidden','true');v.insertBefore(cv,v.firstChild);v.classList.add('has-vled');

@@ -713,3 +713,59 @@ a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
 .od-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
 .pair .media .od-duo .shot:nth-child(2){width:auto;justify-self:stretch}
 @media (min-width:640px){.app-vd .pair .media .phone-stage{aspect-ratio:16/10}}
+
+/* One frame for every screenshot card (owner 2026-12-11): 24:17, irregular LED cells instead of the square grid */
+.shot{aspect-ratio:24/17}
+.shot>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.shot.fit{background:#0d0d0f}
+.shot.fit>img{position:relative;z-index:1;object-fit:contain;object-position:50% 50%;padding:clamp(10px,3%,26px);filter:drop-shadow(0 18px 40px rgba(0,0,0,.55))}
+.shot>.vled,.phone-stage>.vled{position:absolute;inset:0;z-index:0;pointer-events:none}
+.phone-stage,.app-wp .pair .media .phone-stage,.app-wsc .pair .media .phone-stage,.app-vd .pair .media .phone-stage{aspect-ratio:24/17}
+.phone-stage.has-vled{background:#0d0d0f}
+.phone-stage.has-vled::before{display:none}
+.phone-stage .tilt{z-index:1}
+
+/* Popups scene on a real-looking store (Parks Baby products), light theme like a Shopify storefront (owner 2026-12-11) */
+.pu{background:#faf8f5;color:#3a332d}
+.sf{position:absolute;inset:0;font-family:var(--sans)}
+.sf-h{display:flex;align-items:center;gap:9px;height:24px;padding:0 10px;border-bottom:1px solid #ebe5de;font-size:6.5px;color:#6d635a}
+.sf-h b{margin-right:auto;font:600 9.5px/1 ui-serif,Georgia,serif;letter-spacing:.01em;color:#2b2520}
+.sf-c{padding:2px 5px;border-radius:7px;background:#2b2520;color:#faf8f5;font-weight:600}
+.sf-b{position:relative;display:flex;align-items:center;height:56px;margin:7px 9px 0;padding:0 0 0 11px;border-radius:5px;overflow:hidden;background:#efe4da}
+.sf-b>div{display:flex;flex-direction:column;gap:3px;flex:1}
+.sf-b em{font:600 5.5px/1 var(--sans);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#9b7f69}
+.sf-b b{font:500 10px/1.1 ui-serif,Georgia,serif;color:#2b2520;max-width:110px}
+.sf-b span{align-self:flex-start;margin-top:2px;padding:3px 6px;border-radius:3px;background:#2b2520;color:#faf8f5;font-size:5.5px;font-weight:600}
+.sf-b img{width:74px;height:74px;margin:-9px 6px 0 0;object-fit:contain;mix-blend-mode:multiply}
+.sf-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:7px 9px 0}
+.sf-g figure{margin:0}
+.sf-g img{display:block;width:100%;height:50px;object-fit:contain;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px #efe9e2}
+.sf-g b{display:block;margin-top:3px;font-size:5.5px;font-weight:600;color:#2b2520;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sf-g small{display:block;margin-top:1px;font-size:5.5px;color:#7a7067}
+/* popups in the store's own look: white cards, dark buttons */
+.pu .pp,.pu .pcb{background:#fff;color:#6d635a;box-shadow:0 0 0 1px rgba(43,37,32,.08),0 16px 36px -10px rgba(43,37,32,.45)}
+.pu .pp>b{color:#2b2520;font-family:ui-serif,Georgia,serif;font-weight:500}
+.pu .pp .bn{background:#f6f2ee}
+.pu .pp .bn img{width:56px;height:56px;object-fit:contain;mix-blend-mode:multiply}
+.pu .cta{background:#2b2520;color:#faf8f5}
+.pu .inp{background:#fff;box-shadow:inset 0 0 0 1px #d9d1c8;color:#2b2520}
+.pu .cd{color:#2b2520;box-shadow:inset 0 0 0 1px #2b2520}
+.pu .done{color:#2b2520}
+.pu .pcb .dt{color:#2b2520}
+.pu .ab{background:#f0d6d2;color:#5a2f2a}
+.pu .x{color:#6d635a}
+.pu .dimr{background:rgba(43,37,32,.42)}
+.pgp{background:#faf8f5;color:#6d635a}
+.pg-s{border-bottom-color:#ebe5de}
+.pg-s b{font:600 6.5px/1 ui-serif,Georgia,serif;color:#2b2520}
+.pg-s i{background:#d9d1c8}
+.pg-n{background:#fff;box-shadow:0 0 0 1px rgba(43,37,32,.1),0 8px 18px -8px rgba(43,37,32,.4)}
+.pg-n>b{color:#2b2520;font-family:ui-serif,Georgia,serif;font-weight:500}
+.pg-n .bn{background:#f6f2ee}
+.pg-n .bn img{width:30px;height:30px;object-fit:contain;mix-blend-mode:multiply}
+.pg-b{background:#2b2520;color:#faf8f5}
+.pg-d{color:#2b2520}
+.pg-c,.pgp .ca{background:#2b2520;color:#faf8f5}
+.pu .inp em{background:#fff}
+.pu .inp em::before{background:#2b2520}
+.pu .done{color:#2f6b45;background:#e3f1e8}
