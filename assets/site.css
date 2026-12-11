@@ -663,3 +663,53 @@ a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
 .vis.has-vled{background:none}
 .vis.has-vled::after,.vis.has-vled::before{display:none}
 .vis>.vled{position:absolute;inset:0;z-index:0;pointer-events:none}
+
+/* ---------- World Option Dots page only: card -> product page hero loop (scene "ods"), section heads, paired admin panels ---------- */
+.ods{width:252px;height:196px;font-size:8px;line-height:1.25}
+.ods-cd{position:absolute;left:66px;top:14px;width:120px;padding:7px 7px 9px;border-radius:9px;background:#141416;box-shadow:inset 0 0 0 1px var(--rule);
+  transform-origin:50% 40%;transition:opacity .3s ease,transform .6s var(--enter)}
+.ods-ph,.ods-pp{position:relative;overflow:hidden;border-radius:6px;background:radial-gradient(80% 70% at 50% 40%,#25252a,#18181b)}
+.ods-ph{height:104px}
+.ods-ph i,.ods-pp i{position:absolute;inset:14% 16%;opacity:0;transform:scale(.96);transition:opacity .45s ease,transform .6s var(--enter);
+  -webkit-mask:var(--tee) center/contain no-repeat;mask:var(--tee) center/contain no-repeat}
+.ods-ph i:nth-child(1),.ods-pp i:nth-child(1){background:#34488a}
+.ods-ph i:nth-child(2),.ods-pp i:nth-child(2){background:#d9c6a2}
+.ods-ph i:nth-child(3),.ods-pp i:nth-child(3){background:#9aae88}
+.ods-ph i:nth-child(4),.ods-pp i:nth-child(4){background:#f0506f}
+.oc0 .ods-ph i:nth-child(1),.oc0 .ods-pp i:nth-child(1),.oc1 .ods-ph i:nth-child(2),.oc1 .ods-pp i:nth-child(2),.oc2 .ods-ph i:nth-child(3),.oc2 .ods-pp i:nth-child(3),.oc3 .ods-ph i:nth-child(4),.oc3 .ods-pp i:nth-child(4){opacity:1;transform:none}
+.ods-nm{display:block;margin-top:7px;color:var(--ink);font-size:8.5px}
+.ods-cd .ods-pr{display:block;font-size:8px}
+.ods-ds{position:relative;display:flex;gap:5px;margin-top:7px}
+.ods-ds i{flex:none;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22)}
+.ods-ds .ods-d0{background:#3a33b0}.ods-ds .ods-d1{background:#d8c49f}.ods-ds .ods-d2{background:#9bad87}.ods-ds .ods-d3{background:#f33b6d}
+.ods-rg{position:absolute;left:-2.5px;top:-2.5px;width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 1.25px #ededef;
+  transform:translateX(calc(var(--os,0)*15px));transition:transform .5s var(--enter)}
+.oc1{--os:1}.oc2{--os:2}.oc3{--os:3}
+.ods-pg{position:absolute;inset:0;opacity:0;transform:scale(.5);transform-origin:50% 42%;transition:opacity .3s ease,transform .6s var(--enter)}
+.pg .ods-pg{opacity:1;transform:none}
+.pg .ods-cd{opacity:0;transform:scale(1.6)}
+.ods-bar{display:flex;align-items:center;gap:3px;height:17px;padding:0 8px;border-bottom:1px solid var(--rule)}
+.ods-bar s{width:4px;height:4px;border-radius:50%;background:var(--rule2)}
+.ods-bar u{width:72px;height:6px;margin:0 auto;border-radius:3px;background:rgba(255,255,255,.08);transform:translateX(-8px)}
+.ods-pp{position:absolute;left:9px;top:26px;width:106px;height:160px}
+.ods-pp i{inset:24% 10%}
+.ods-in{position:absolute;left:126px;right:10px;top:27px}
+.ods-vd{display:block;font:500 5px/1 var(--mono);letter-spacing:.14em;color:var(--mute)}
+.ods-tt{display:block;margin-top:5px;color:var(--ink);font-size:11.5px;line-height:1.08;letter-spacing:-.015em}
+.ods-in .ods-pr{display:block;margin-top:5px;color:var(--ink);font-size:7.5px}
+.ods-lb{display:block;margin-top:8px;font-size:7px}
+.ods-nmz{display:inline-grid;vertical-align:top;color:var(--ink)}
+.ods-nmz em{grid-area:1/1;font-style:normal;opacity:0;transition:opacity .3s ease}
+.oc0 .ods-nmz em:nth-child(1),.oc1 .ods-nmz em:nth-child(2),.oc2 .ods-nmz em:nth-child(3),.oc3 .ods-nmz em:nth-child(4){opacity:1}
+.ods-pg .ods-ds{gap:7px;margin-top:6px}
+.ods-pg .ods-ds i{width:13px;height:13px}
+.ods-pg .ods-rg{left:-3px;top:-3px;width:19px;height:19px;transform:translateX(calc(var(--os,0)*20px))}
+.ods-btn{display:grid;place-items:center;height:16px;margin-top:11px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--rule2);color:var(--ink);font-size:6.5px;font-weight:600}
+.ods-btn.ods-buy{margin-top:5px;background:#ededef;color:#111;box-shadow:none}
+
+.app-vd .fhead+.feature{margin-top:clamp(56px,9vh,96px)}
+.app-vd .fhead .sec-lead{max-width:52ch}
+.app-vd .feature+.fgrid{margin-top:clamp(56px,9vh,88px)}
+.od-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+.pair .media .od-duo .shot:nth-child(2){width:auto;justify-self:stretch}
+@media (min-width:640px){.app-vd .pair .media .phone-stage{aspect-ratio:16/10}}

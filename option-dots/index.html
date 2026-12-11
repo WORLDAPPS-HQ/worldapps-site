@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>World Option Dots — color swatches on Shopify product cards</title>
-<meta name="description" content="World Option Dots shows each product's colors and patterns as small dots on your Shopify product cards. Tap a dot and the card shows that color.">
+<meta name="description" content="World Option Dots shows each product's colors and patterns as small dots on your Shopify product cards and product page. Tap a dot and the photo shows that color.">
 <link rel="canonical" href="https://worldapps.app/option-dots/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="World">
 <meta property="og:url" content="https://worldapps.app/option-dots/">
 <meta property="og:title" content="World Option Dots — color swatches on Shopify product cards">
-<meta property="og:description" content="World Option Dots shows each product's colors and patterns as small dots on your Shopify product cards. Tap a dot and the card shows that color.">
+<meta property="og:description" content="World Option Dots shows each product's colors and patterns as small dots on your Shopify product cards and product page. Tap a dot and the photo shows that color.">
 <meta property="og:image" content="https://worldapps.app/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,15 +24,6 @@
 </head>
 <body class="app-vd">
 <div class="matrix app" data-field="1" aria-hidden="true"><canvas></canvas></div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <pattern id="odS" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#33507f"/><rect width="1.5" height="3" fill="#e6e0d4"/></pattern>
-    <symbol id="oc" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/></symbol>
-    <symbol id="oh" viewBox="0 0 16 16"><path d="M8 14.4C3.1 11 .9 8.5.9 5.6.9 3.3 2.6 1.6 4.7 1.6c1.4 0 2.6.8 3.3 2 .7-1.2 1.9-2 3.3-2 2.1 0 3.8 1.7 3.8 4 0 2.9-2.2 5.4-7.1 8.8z"/></symbol>
-    <symbol id="os" viewBox="0 0 16 16"><path d="M8 .6l2 5.2 5.6.3-4.4 3.5 1.5 5.4L8 11.9l-4.7 3.1 1.5-5.4L.4 6.1l5.6-.3z"/></symbol>
-  </defs>
-</svg>
 
 <header class="wrap top">
   <a class="brand" href="/" aria-label="World, home"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>World</a>
@@ -50,9 +41,9 @@
     <div class="wrap">
       <div class="txt">
         <img class="icon" src="/assets/img/icon-option-dots.png" alt="" width="88" height="88">
-        <p class="eyebrow mono">World Option Dots</p>
-        <h1 id="hero-h"><span class="ln"><span>See every color</span></span> <span class="ln"><span>on the card.</span></span></h1>
-        <p class="lead">Small color dots under each product card on collection, search and home pages. Shoppers compare colors without opening every product.</p>
+        <p class="eyebrow mono">World Option Dots · Coming soon</p>
+        <h1 id="hero-h" class="long"><span class="ln"><span>Color dots on the card</span></span> <span class="ln"><span>and the product page.</span></span></h1>
+        <p class="lead">Your theme's color and pattern choices become small dots under each product card and on the product page. Shoppers tap a dot to see that color.</p>
         <div class="btns">
           <a class="button" aria-disabled="true" role="link">Coming to the Shopify App Store</a>
           <a class="button ghost" href="#plans">See plans</a>
@@ -61,18 +52,24 @@
       <div class="vcol">
         <div class="slot" data-glyph aria-hidden="true"></div>
         <div class="stage" data-spot data-led="1">
-          <div class="vis c0" data-scene="od" aria-hidden="true"><div class="tilt">
-            <div class="ui od">
-              <div class="ph"><i></i><i></i><i></i><i></i></div>
-              <b class="nm">Kids Tee</b><span class="pr">$24.00</span>
-              <div class="ds">
-                <span class="rg"></span>
-                <span class="d d0" style="color:#7fa88a"><svg viewBox="0 0 16 16"><use class="c" href="#oc"/><use class="h" href="#oh"/><use class="s" href="#os"/></svg></span>
-                <span class="d d1" style="color:#4a6fa8"><svg viewBox="0 0 16 16"><use class="c" href="#oc"/><use class="h" href="#oh"/><use class="s" href="#os"/></svg></span>
-                <span class="d d2" style="color:#d07a95"><svg viewBox="0 0 16 16"><use class="c" href="#oc"/><use class="h" href="#oh"/><use class="s" href="#os"/></svg></span>
-                <span class="d d3 so" style="color:#c9a27a"><svg viewBox="0 0 16 16"><use class="c" href="#oc"/><use class="h" href="#oh"/><use class="s" href="#os"/></svg></span>
-                <span class="d d4 pt"><svg viewBox="0 0 16 16"><use class="c" href="#oc"/><use class="h" href="#oh"/><use class="s" href="#os"/></svg></span>
-                <span class="tip">Sold out</span>
+          <div class="vis" data-scene="ods" aria-hidden="true"><div class="tilt">
+            <div class="ui ods">
+              <div class="ods-cd">
+                <div class="ods-ph"><i></i><i></i><i></i><i></i></div>
+                <b class="ods-nm">Everyday Cotton Tee</b><span class="ods-pr">$24.00</span>
+                <div class="ods-ds"><span class="ods-rg"></span><i class="ods-d0"></i><i class="ods-d1"></i><i class="ods-d2"></i><i class="ods-d3"></i></div>
+              </div>
+              <div class="ods-pg">
+                <div class="ods-bar"><s></s><s></s><s></s><u></u></div>
+                <div class="ods-pp"><i></i><i></i><i></i><i></i></div>
+                <div class="ods-in">
+                  <small class="ods-vd">VD SAMPLE</small>
+                  <b class="ods-tt">Everyday Cotton Tee</b>
+                  <span class="ods-pr">$24.00 USD</span>
+                  <span class="ods-lb">Color: <span class="ods-nmz"><em>Navy</em><em>Sand</em><em>Sage</em><em>Rose</em></span></span>
+                  <div class="ods-ds"><span class="ods-rg"></span><i class="ods-d0"></i><i class="ods-d1"></i><i class="ods-d2"></i><i class="ods-d3"></i></div>
+                  <span class="ods-btn">Add to cart</span><span class="ods-btn ods-buy">Buy it now</span>
+                </div>
               </div>
               <span class="cur"><s></s><svg viewBox="0 0 13 18"><path d="M1.5 1.5v13.2l3.4-3.2 2.3 5.2 2.2-1-2.3-5.1h4.6z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
             </div>
@@ -95,49 +92,236 @@
     </div>
   </section>
 
-  <section class="sec" aria-label="Features">
+  <section class="sec" aria-labelledby="pdp-h">
     <div class="wrap">
-        <div class="feature pair">
-          <div class="txt rv">
-            <p class="eyebrow mono">Tap to switch</p>
-            <h2 class="sec-h">Tap a dot to see that color.</h2>
-            <p>The card photo changes to the color the shopper tapped, and the card opens the product with that color already picked.</p>
-            <ul class="checks">
-              <li>Colors from your swatches, color names and product photos</li>
-              <li>Sold-out colors faded, slashed or hidden</li>
-            </ul>
-          </div>
-          <div class="media rv" style="--rd:.08s">
-            <figure class="shot tilt" data-spot><img src="/assets/img/dots-2-tap.jpg" alt="Tapping a dot switches the card photo to that color" width="960" height="680" loading="lazy"></figure>
-            <figure class="shot tilt" data-spot><img src="/assets/img/dots-1-collection.jpg" alt="Collection page with color and pattern dots under each product card" width="960" height="680" loading="lazy"></figure>
-          </div>
-        </div>
-
-        <div class="feature flip">
-          <div class="txt rv">
-            <p class="eyebrow mono">Patterns</p>
-            <h2 class="sec-h">Stripes, checks and camo, drawn as dots.</h2>
-            <p>Names like Striped, Gingham, Leopard, Camo or Tie Dye become pattern dots. Each of the 12 patterns has its own controls, and you can add your own.</p>
-          </div>
-          <figure class="shot tilt rv" data-spot style="--rd:.08s"><img src="/assets/img/dots-5-patterns.jpg" alt="Pattern dot settings with a preview of 12 patterns" width="960" height="680" loading="lazy"></figure>
+        <div class="fhead rv">
+          <p class="eyebrow mono">Product page</p>
+          <h2 class="sec-h" id="pdp-h">The same dots on the product page.</h2>
+          <p class="sec-lead">Option Dots restyles your theme's own color buttons as dots. Picking a color, the price, photos and Add to cart work as before.</p>
         </div>
 
         <div class="feature">
           <div class="txt rv">
-            <p class="eyebrow mono">Shapes and styles</p>
-            <h2 class="sec-h">Circles, hearts, stars and more.</h2>
-            <p>Pick a shape, how the chosen dot looks and an effect. The preview shows your newest products, so you see the result before you save.</p>
+            <p class="eyebrow mono">Before and after</p>
+            <h2 class="sec-h">Buttons become dots.</h2>
+            <p>The theme's Navy, Sand, Sage and Rose buttons show as color dots, with the picked color outlined. Drag across the picture to compare.</p>
+            <ul class="checks">
+              <li>Shape, picked dot, effect, tone, fill and patterns follow your settings</li>
+              <li>Works on Dawn-family themes, including Craft</li>
+              <li>Other themes keep their own picker, and the app tells you so</li>
+            </ul>
           </div>
-          <figure class="shot tilt rv" data-spot style="--rd:.08s"><img src="/assets/img/dots-3-shapes.jpg" alt="Dot shape picker with heart dots shown on product cards" width="960" height="680" loading="lazy"></figure>
+          <figure class="shot ba rv" data-ba data-spot style="--rd:.08s;--p:64">
+            <img src="/assets/img/wod-site-pdp-after.jpg" alt="After: the Everyday Cotton Tee product page with Navy, Sand, Sage and Rose shown as color dots, Navy outlined as picked" width="1600" height="1020" loading="lazy" decoding="async">
+            <div class="ba-b"><img src="/assets/img/wod-site-pdp-before.jpg" alt="Before: the same product page with the theme's own Navy, Sand, Sage and Rose text buttons" width="1600" height="1020" loading="lazy" decoding="async"></div>
+            <span class="ba-tag ba-tl mono" aria-hidden="true">Before</span><span class="ba-tag ba-tr mono" aria-hidden="true">After</span>
+            <div class="ba-h" aria-hidden="true"><i></i></div>
+            <input class="ba-in" type="range" min="0" max="100" value="64" aria-label="Compare the theme's color buttons with the app's color dots">
+          </figure>
+        </div>
+
+        <div class="feature pair flip">
+          <div class="txt rv">
+            <p class="eyebrow mono">Pick a color</p>
+            <h2 class="sec-h">Tap a dot, see that color.</h2>
+            <p>Tap Sand and the photo changes to the sand tee. Your theme still does the switching, so variants, price and cart behave as they always have.</p>
+            <ul class="checks">
+              <li>Large tap areas on phones</li>
+              <li>Separate dot size and spacing for desktop and phones</li>
+            </ul>
+          </div>
+          <div class="media rv" style="--rd:.08s">
+            <figure class="shot tilt" data-spot><img src="/assets/img/wod-site-pdp-picked.jpg" alt="Sand dot picked on the product page, and the photo switched to the sand tee" width="1600" height="1020" loading="lazy" decoding="async"></figure>
+            <figure class="phone-stage" data-spot><div class="tilt"><img src="/assets/img/wod-site-pdp-phone.jpg" alt="The tee's product page on a phone, with four color dots under Color: Navy" width="462" height="1000" loading="lazy" decoding="async"></div></figure>
+          </div>
+        </div>
+
+        <div class="feature pair">
+          <div class="txt rv">
+            <p class="eyebrow mono">Patterns</p>
+            <h2 class="sec-h">Patterns as dots, too.</h2>
+            <p>Pattern names draw as pattern dots on the product page, the same as on cards. A name like Pink/White splits one dot in two. No images are loaded.</p>
+          </div>
+          <div class="media rv" style="--rd:.08s">
+            <figure class="shot tilt" data-spot><img src="/assets/img/wod-site-pdp-patterns.jpg" alt="Color Block Hoodie product page with pattern dots: two-tone grey, pink and white split, four-color and rainbow stripes" width="1600" height="1020" loading="lazy" decoding="async"></figure>
+            <figure class="shot tilt" data-spot><img src="/assets/img/wod-site-pdp-polka.jpg" alt="Polka Dot Dress product page with red and navy polka dot pattern dots" width="1600" height="1020" loading="lazy" decoding="async"></figure>
+          </div>
+        </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="edit-h">
+    <div class="wrap">
+        <div class="fhead rv">
+          <p class="eyebrow mono">In the app</p>
+          <h2 class="sec-h" id="edit-h">Edit the product page in the app.</h2>
+          <p class="sec-lead">Product Page has three tabs: Shape, Style and Display. Desktop and phone previews show your newest product with three or more colors, side by side at real spacing.</p>
+        </div>
+
+        <div class="feature">
+          <div class="txt rv">
+            <p class="eyebrow mono">Shape</p>
+            <h2 class="sec-h">58 shapes on one screen.</h2>
+            <p>Circles, squares, pills, stars, hearts, flowers, animals, clothing shapes and more, as tiles. Custom below them sets your own size, corner and spacing.</p>
+            <ul class="checks">
+              <li>The same menu as Product Cards. A dashed tile marks the shape saved there</li>
+              <li>Changes show in the preview right away; your store updates after you save</li>
+            </ul>
+          </div>
+          <figure class="shot tilt rv" data-spot style="--rd:.08s"><img src="/assets/img/wod-site-admin-pdp-shape.jpg" alt="Product Page editor on the Shape tab: a grid of dot shapes with Custom below, next to desktop and phone previews of the Color Block Hoodie with pattern dots" width="1600" height="760" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <div class="feature pair flip">
+          <div class="txt rv">
+            <p class="eyebrow mono">Style and Display</p>
+            <h2 class="sec-h">How the picked dot stands out.</h2>
+            <p>Style has 9 picked-dot looks, like Outline, Underline, Check, Grow and Lift, and 12 effects, from borders to halo, glow and shadows. Display sets the product page colors, spacing and dots per row.</p>
+            <ul class="checks">
+              <li>Spacing for desktop and phones, set apart</li>
+              <li>Dots per row, or Auto to let the theme wrap</li>
+            </ul>
+          </div>
+          <div class="media rv" style="--rd:.08s">
+            <div class="od-duo">
+              <figure class="shot tilt" data-spot><img src="/assets/img/wod-site-admin-pdp-style.jpg" alt="Style tab: 9 Picked Dot choices with Outline selected, and 12 Effect choices" width="884" height="1190" loading="lazy" decoding="async"></figure>
+              <figure class="shot tilt" data-spot><img src="/assets/img/wod-site-admin-pdp-display.jpg" alt="Display tab: Product Page Colors set to Match Dots, spacing for desktop and mobile, and Dots Per Row set to Auto" width="884" height="1190" loading="lazy" decoding="async"></figure>
+            </div>
+          </div>
+        </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="cards-h">
+    <div class="wrap">
+        <div class="feature pair">
+          <div class="txt rv">
+            <p class="eyebrow mono">Product cards</p>
+            <h2 class="sec-h" id="cards-h">Every color under every card.</h2>
+            <p>Dots show under each product photo on collection, search and home pages and in related products. Tap or point at a dot, and the card photo and link switch to that color.</p>
+            <ul class="checks">
+              <li>Sold-out colors faded and gray, faded, slashed, outline only or hidden</li>
+              <li>Show 1 to 8 dots, then a +N count you can turn off</li>
+              <li>Show dots on hover only, on Pro. Touch devices always show them</li>
+            </ul>
+          </div>
+          <div class="media rv" style="--rd:.08s">
+            <figure class="shot tilt" data-spot><img src="/assets/img/wod-site-cards.jpg" alt="Collection grid of eight sample products, each with color or pattern dots under the photo" width="1600" height="1006" loading="lazy" decoding="async"></figure>
+            <figure class="phone-stage" data-spot><div class="tilt"><img src="/assets/img/wod-site-cards-phone.jpg" alt="The same collection on a phone in two columns, with dots under each card" width="462" height="1000" loading="lazy" decoding="async"></div></figure>
+          </div>
         </div>
 
         <div class="feature flip">
           <div class="txt rv">
-            <p class="eyebrow mono">Product page and phones</p>
-            <h2 class="sec-h">The same dots, everywhere they shop.</h2>
-            <p>Your theme's color picker on the product page can use matching dots. On phones the dots are always visible and easy to tap.</p>
+            <p class="eyebrow mono">Product Cards editor</p>
+            <h2 class="sec-h">The same tabs for cards.</h2>
+            <p>Shape, Style and Display, with the same 58 shapes. The preview shows your newest products, and the third card shows how a sold-out product looks.</p>
+            <ul class="checks">
+              <li>Choose which pages show dots</li>
+              <li>Separate dot size and spacing for desktop and phones</li>
+            </ul>
           </div>
-          <figure class="shot tilt rv" data-spot style="--rd:.08s"><img src="/assets/img/dots-6-phone.jpg" alt="Color and pattern dots on product cards on two phones" width="900" height="780" loading="lazy"></figure>
+          <figure class="shot tilt rv" data-spot style="--rd:.08s"><img src="/assets/img/wod-site-admin-cards-shape.jpg" alt="Product Cards editor on the Shape tab, next to desktop and phone previews of three product cards, the third marked Sold out" width="1600" height="784" loading="lazy" decoding="async"></figure>
+        </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="pat-h">
+    <div class="wrap">
+        <div class="feature">
+          <div class="txt rv">
+            <p class="eyebrow mono">Pattern dots</p>
+            <h2 class="sec-h" id="pat-h">Stripes, checks and camo, drawn as dots.</h2>
+            <p>Color names with a pattern word, like Navy Stripe, Black Polka Dot or Leopard, show the pattern itself. No images are loaded.</p>
+            <ul class="checks">
+              <li>12 patterns: Stripes, Checks, Polka dots, Multicolor, Two-tone, Leopard, Zebra, Camo, Tie-dye, Ombre, Heather and Metallic</li>
+              <li>Each one on or off, with its own options and spacing</li>
+            </ul>
+          </div>
+          <figure class="shot tilt rv" data-spot style="--rd:.08s"><img src="/assets/img/wod-site-admin-pattern-dots.jpg" alt="Pattern Dots page: on for all 12 patterns, a row of pattern dots for cards and product pages, and sample products with their pattern dots" width="1600" height="1190" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <div class="feature flip">
+          <div class="txt rv">
+            <p class="eyebrow mono">Draw Your Own · Pro</p>
+            <h2 class="sec-h">Draw a pattern of your own.</h2>
+            <p>Pick a color-name word, like Floral, then tap squares to draw a repeating pattern. Choose its colors, size and spacing, or start from the library of lines, checks, grids, dots and shapes.</p>
+            <ul class="checks">
+              <li>Preview on a tee, and as card and product page dots</li>
+              <li>Your patterns win over the built-in ones</li>
+            </ul>
+          </div>
+          <figure class="shot tilt rv od-tall" data-spot style="--rd:.08s"><img src="/assets/img/wod-site-admin-draw-your-own.jpg" alt="New Pattern editor: a heart drawn on a grid of squares, a preview of the heart pattern on a tee and as dots, and preset lines and checks below" width="1600" height="1542" loading="lazy" decoding="async"></figure>
+        </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="tone-h">
+    <div class="wrap">
+        <div class="feature">
+          <div class="txt rv">
+            <p class="eyebrow mono">Color Tone and Dot Fill</p>
+            <h2 class="sec-h" id="tone-h">One change, every dot.</h2>
+            <p>Color Tone changes every dot color on cards and the product page at once. Dot Fill changes how solid color dots are drawn.</p>
+            <ul class="checks">
+              <li>8 tones: Natural, Pastel, Vivid, Neon, Dusty, Jewel, Earth and Retro</li>
+              <li>8 fills: Solid, Fade, Gloss, Ring, Soft, Satin, Glass and Target</li>
+              <li>Patterns and photos stay solid</li>
+            </ul>
+          </div>
+          <figure class="shot tilt rv" data-spot style="--rd:.08s"><img src="/assets/img/wod-site-admin-tone-fill.jpg" alt="Colors page with 8 Color Tone choices and 8 Dot Fill choices, each shown on six sample dots" width="1600" height="1218" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <ul class="fgrid">
+          <li class="ft rv" data-spot>
+            <span class="fx fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h7M4 12h7M4 17h7"/><path d="m13.5 5.5 1.5 1.5-1.5 1.5M13.5 10.5l1.5 1.5-1.5 1.5M13.5 15.5l1.5 1.5-1.5 1.5"/><circle class="d1" cx="19" cy="7" r="1.8"/><circle class="d2" cx="19" cy="12" r="1.8"/><circle class="d3" cx="19" cy="17" r="1.8"/></svg></span>
+            <h3>Your color names</h3>
+            <p>Your own color-name table always wins. Choose swatch color or swatch photo, and find names that fall back to photos. On Basic and Pro.</p>
+          </li>
+          <li class="ft rv" data-spot style="--rd:.06s">
+            <span class="fx fi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M7 15.5h10"/><circle class="d1" cx="8" cy="10" r="1.3"/><circle class="d2" cx="12" cy="10" r="1.3"/><circle class="d3" cx="16" cy="10" r="1.3"/></svg></span>
+            <h3>Theme swatches</h3>
+            <p>Hide the theme's own card swatches, so only the dots show.</p>
+          </li>
+          <li class="ft rv" data-spot style="--rd:.12s">
+            <span class="fx fi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2.5"/><path d="m14.5 11 1.75 1.75L18 11"/><circle class="d1" cx="7" cy="12" r="1.3"/><circle class="d2" cx="10.5" cy="12" r="1.3"/></svg></span>
+            <h3>Any option name</h3>
+            <p>Color, Colour and Primary color are found on their own. For any other name, pick the option on Home.</p>
+          </li>
+          <li class="ft rv" data-spot>
+            <span class="fx fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 3 5.5 13.5h6L10.5 21l8-10.5h-6z"/></svg></span>
+            <h3>Loads with the page</h3>
+            <p>Dots are drawn in Liquid with the page, with no extra requests while it loads. Color photos load only on point or tap.</p>
+          </li>
+          <li class="ft rv" data-spot style="--rd:.06s">
+            <span class="fx fi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg></span>
+            <h3>One app embed</h3>
+            <p>Turn dots on from Home in one click. Uninstalling leaves no code in your theme.</p>
+          </li>
+          <li class="ft rv" data-spot style="--rd:.12s">
+            <span class="fx fi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 18 18 6"/></svg></span>
+            <h3>Pattern names</h3>
+            <p>Names are read as written, so “Pink/White” splits one dot and “Navy Stripe” draws stripes.</p>
+          </li>
+        </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="setup-h">
+    <div class="wrap">
+        <div class="feature pair flip">
+          <div class="txt rv">
+            <p class="eyebrow mono">Setup and help</p>
+            <h2 class="sec-h" id="setup-h">Turn it on from Home.</h2>
+            <p>Home turns dots on in the theme editor in one click and shows whether they're on your live theme. It counts dots in use against your plan and lists your setup, with an Edit link for each part.</p>
+            <ul class="checks">
+              <li>A Help page with 25 answers in 6 groups, and search</li>
+              <li>Contact Support at hello@worldapps.app</li>
+            </ul>
+          </div>
+          <div class="media rv" style="--rd:.08s">
+            <figure class="shot tilt" data-spot><img src="/assets/img/wod-site-admin-home.jpg" alt="Home: dots On, showing on the live theme, an overview of dots in use, and Your Setup with product cards, product page, colors and pattern dots" width="1600" height="1504" loading="lazy" decoding="async"></figure>
+            <figure class="shot tilt" data-spot><img src="/assets/img/wod-site-admin-help.jpg" alt="Help page: Find An Answer with a search box, a Contact Support card with hello@worldapps.app, and the Getting Started questions" width="1600" height="892" loading="lazy" decoding="async"></figure>
+          </div>
         </div>
     </div>
   </section>
@@ -150,22 +334,23 @@
         <div class="plan rv" data-spot>
           <span class="pname mono">Free</span>
           <span class="price">$0</span>
-          <span class="note">Free forever</span>
-          <ul><li>Up to 299 products</li><li>Collection pages</li><li>12 dot shapes</li></ul>
+          <span class="note">Always free</span>
+          <ul><li>Up to 299 dots in use</li><li>Product cards on collection pages, and the product page</li><li>12 shapes</li><li>Outline and underline picked dots, thin and thick borders</li><li>Built-in color names and product photos</li></ul>
         </div>
         <div class="plan featured rv" data-spot style="--rd:0.08s">
           <span class="pname mono">Basic</span>
           <span class="price">$4.99<small> / month</small></span>
           <span class="note">30-day free trial · $53.89 a year</span>
-          <ul><li>Up to 1,999 products</li><li>Collection, search and home pages</li><li>40 dot shapes and color tools</li><li>Matching dots on product pages</li></ul>
+          <ul><li>Up to 1,999 dots in use</li><li>36 shapes</li><li>Soft ring, bold ring and check</li><li>Halo, glow, shadow, dashed and double borders</li><li>Your own color names, swatch photos and all 12 pattern dots</li><li>8 color tones and 8 dot fills</li><li>All display settings and page locations</li></ul>
         </div>
         <div class="plan rv" data-spot style="--rd:0.16s">
           <span class="pname mono">Pro</span>
           <span class="price">$6.99<small> / month</small></span>
-          <span class="note">$75.49 a year</span>
-          <ul><li>Unlimited products</li><li>All 62 shapes and Custom</li><li>Show dots on hover</li></ul>
+          <span class="note">No trial · $75.49 a year</span>
+          <ul><li>Unlimited dots</li><li>All 58 shapes and Custom</li><li>Dot below, grow and lift</li><li>Deep, long and inner shadows, emboss</li><li>Show dots on hover only</li><li>Draw your own patterns</li><li>Everything in Basic</li></ul>
         </div>
       </div>
+      <p class="fine rv">Each product card or product page that shows dots counts as 1 dot in use. Past the limit, extra products show no dots until the plan changes. Yearly plans save 10%.</p>
       <p class="fine rv">Prices in US dollars. Shopify may add tax.</p>
     </div>
   </section>
@@ -174,9 +359,12 @@
     <div class="wrap">
       <h2 class="sec-h rv" id="faq-h">Questions</h2>
       <div class="faq rv">
-        <details><summary>My color option isn't called "Color". Will it work?<i aria-hidden="true"></i></summary><p>Yes. The app asks which option is color and lists your store's option names.</p></details>
-        <details><summary>Will it slow down my collection pages?<i aria-hidden="true"></i></summary><p>The dots are drawn by your theme with the page. Nothing is loaded from our servers while the page opens.</p></details>
-        <details><summary>What happens if I uninstall?<i aria-hidden="true"></i></summary><p>The dots go away. Nothing is left in your theme code.</p></details>
+        <details><summary>My color option isn't called "Color". Will it work?<i aria-hidden="true"></i></summary><p>Yes. Color, Colour and Primary color are found automatically. For any other name, pick the option on Home.</p></details>
+        <details><summary>Which themes show dots on the product page?<i aria-hidden="true"></i></summary><p>Dawn-family themes, including Craft. On other themes the product page keeps the theme's own picker, and the app shows "Not supported on this theme yet".</p></details>
+        <details><summary>Does it change how my product page works?<i aria-hidden="true"></i></summary><p>No. It restyles your theme's own color buttons. Picking a variant, the price, photos and Add to cart work as before.</p></details>
+        <details><summary>Will it slow down my store?<i aria-hidden="true"></i></summary><p>Dots are drawn in Liquid with the page, with no extra requests while it loads. Color photos load only when a shopper points at or taps a dot.</p></details>
+        <details><summary>What counts as a dot in use?<i aria-hidden="true"></i></summary><p>Each product card or product page that shows dots counts as 1. Past your plan's limit, extra products show no dots until you change plans.</p></details>
+        <details><summary>What happens if I uninstall?<i aria-hidden="true"></i></summary><p>The dots go away. No code is left in your theme.</p></details>
       </div>
     </div>
   </section>
