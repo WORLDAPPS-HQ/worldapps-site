@@ -769,3 +769,11 @@ a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
 .pu .inp em{background:#fff}
 .pu .inp em::before{background:#2b2520}
 .pu .done{color:#2f6b45;background:#e3f1e8}
+/* match the Parks Baby store palette used in the new captures: deep green buttons, cream cards */
+.pu{background:#fbf8f3}
+.pu .pp,.pu .pcb,.pg-n{background:#fbf8f3}
+.sf-c,.sf-b span,.pu .cta,.pg-b,.pg-c,.pgp .ca{background:#3f5147;color:#fbf8f3}
+.pu .ab{background:#3f5147;color:#fbf8f3}
+.pu .ab .x{color:#fbf8f3}
+.sf-b{background:#ece6dd}
+.sf-h b,.pu .pp>b,.pg-n>b,.pg-s b{color:#2f3d35}
