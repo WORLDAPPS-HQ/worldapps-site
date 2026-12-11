@@ -464,3 +464,4 @@ footer{position:relative;z-index:1}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.tilt{transform:none}}
 @media (prefers-contrast:more){:root{--soft:#c8c8cd;--mute:#b0b0b6;--rule:rgba(255,255,255,.22);--rule2:rgba(255,255,255,.4)}}
+@media (max-width:480px){.top .status{font-size:10px;letter-spacing:.06em;gap:7px}}
