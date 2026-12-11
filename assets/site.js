@@ -158,9 +158,23 @@
         ['c4 pat',650,'.d0'],['c0',900,0,1]],
     wp:[['',1100,[214,160]],['s-ab',1700],['s-ab',650,'.ab .x'],['',800,0,1],['s-p1 dim',2300,'.k1 .cta'],['s-p1 dim',650,'.k1 .x'],['dim',550,0,1],['',500],
         ['s-p2 dim',800,'.k2 .inp'],['s-p2 dim ty',1500],['s-p2 dim ty',650,'.k2 .cta'],['s-p2 dim ty ok',1500,0,1],['s-p2 dim ty ok',650,'.k2 .x'],['dim ty ok',550,0,1],['',500],
-        ['s-p3 dim',1000,'.k3 .cta'],['s-p3 dim code',1900,0,1],['s-p3 dim code',650,'.k3 .x'],['code',900,0,1]]
+        ['s-p3 dim',1000,'.k3 .cta'],['s-p3 dim code',1900,0,1],['s-p3 dim code',650,'.k3 .x'],['code',900,0,1]],
+    /* Popups page only: the same loop plus a corner box (after the bar) and a popup group swiped on a phone (at the end) */
+    wp2:[['',1100,[214,160]],['s-ab',1700],['s-ab',650,'.ab .x'],['',700,0,1],
+        ['s-cb',1900,'.pcb .cta'],['s-cb',650,'.pcb .x'],['',700,0,1],
+        ['s-p1 dim',2300,'.k1 .cta'],['s-p1 dim',650,'.k1 .x'],['dim',550,0,1],['',500],
+        ['s-p2 dim',800,'.k2 .inp'],['s-p2 dim ty',1500],['s-p2 dim ty',650,'.k2 .cta'],['s-p2 dim ty ok',1500,0,1],['s-p2 dim ty ok',650,'.k2 .x'],['dim ty ok',550,0,1],['',500],
+        ['s-p3 dim',1000,'.k3 .cta'],['s-p3 dim code',1900,0,1],['s-p3 dim code',650,'.k3 .x'],['code',800,0,1],['',500],
+        ['s-gp dim',1600,[148,74]],['s-gp dim g2 sw',1400,[102,74]],['s-gp dim g2',650,[148,74]],['s-gp dim g3 sw',1600,[102,74]],
+        ['s-gp dim g3',650,'.pgp .ca'],['dim g3',550,0,1],['',600]],
+    /* Size Charts page only: Find My Size. Type height and weight, pick Female, Show My Size,
+       S/M/L cards with fit bars, row M marked Your Size, form folds into the one-line summary */
+    fms:[['',1100,[234,204]],['',650,'.fm-fh .fm-in'],['fs-fh',200,0,1],['fs-fh fs-h',900],
+        ['fs-h',650,'.fm-fw .fm-in'],['fs-h fs-fw',200,0,1],['fs-h fs-fw fs-w',800],
+        ['fs-h fs-w',650,'.fm-o1'],['fs-h fs-w fs-x',750,0,1],['fs-h fs-w fs-x',650,'.fm-go'],['fs-h fs-w fs-x fs-go',300,0,1],
+        ['fs-h fs-w fs-x fs-res',1500,[234,204]],['fs-h fs-w fs-x fs-res fs-hl',1600],['fs-h fs-w fs-x fs-res fs-hl fs-fold',3000]]
   };
-  var STILL={sc:'open cn u-cm hl-on',od:'c1 pat',wp:'s-p1 dim'};
+  var STILL={sc:'open cn u-cm hl-on',od:'c1 pat',wp:'s-p1 dim',wp2:'s-p1 dim',fms:'fs-h fs-w fs-x fs-res fs-hl fs-fold'};
   each('[data-scene]',function(v){
     var n=v.dataset.scene,S=SEQ[n],ui=v.querySelector('.ui'),i=0,tm=0,on=0,seen=0,pt=0;
     if(!S||!ui)return;
@@ -193,6 +207,24 @@
       each('.fx',function(f){fo.observe(f)})}
     else each('.fx',function(f){f.classList.add('run')});
   }
+
+  /* ---------- before/after slider [data-ba] (Size Charts page): 1:1 drag, touch waits for a sideways move so vertical scroll still works ---------- */
+  each('[data-ba]',function(f){
+    var r=f.querySelector('input'),on=0,x0=0,y0=0,tch=0;
+    var set=function(p){p=Math.max(0,Math.min(100,p));f.style.setProperty('--p',p.toFixed(2));if(r)r.value=Math.round(p)};
+    var to=function(e){var q=f.getBoundingClientRect();set((e.clientX-q.left)/q.width*100)};
+    var end=function(){on=0;tch=0;f.classList.remove('drag')};
+    f.addEventListener('pointerdown',function(e){if(e.button)return;x0=e.clientX;y0=e.clientY;
+      if(e.pointerType==='touch'){tch=1;return}
+      on=1;f.classList.add('drag');try{f.setPointerCapture(e.pointerId)}catch(_){}to(e);e.preventDefault()});
+    f.addEventListener('pointermove',function(e){
+      if(tch&&!on){var dx=Math.abs(e.clientX-x0),dy=Math.abs(e.clientY-y0);
+        if(dx>8&&dx>dy){on=1;f.classList.add('drag');try{f.setPointerCapture(e.pointerId)}catch(_){}}else if(dy>8){tch=0}}
+      if(on)to(e)},{passive:true});
+    f.addEventListener('pointerup',function(e){if(tch&&!on&&Math.abs(e.clientX-x0)<8&&Math.abs(e.clientY-y0)<8)to(e);end()});
+    f.addEventListener('pointercancel',end);
+    if(r)r.addEventListener('input',function(){set(+r.value)});
+  });
 
   /* ---------- staggered reveals, once ---------- */
   var rv=d.querySelectorAll('.rv');
