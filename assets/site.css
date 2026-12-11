@@ -652,3 +652,14 @@ a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
 .pf-i svg.wm-wix{width:36px;height:36px;margin-block:-5px}
 @media (max-width:560px){.pf{grid-template-columns:1fr;gap:8px}.pf li:first-child{grid-column:auto}.pf-i{min-height:56px;padding:10px 16px}}
 .pf-i svg{margin-inline:10px}.pf-i svg.wm-woo{margin-inline:0}.pf-i svg.wm-wix{margin-inline:5px}
+/* Home hero: headline and lead in two long lines, sitting lower (owner 2026-12-11) */
+@media (min-width:900px){
+  .home .hero{padding-bottom:clamp(28px,5vh,64px)}
+  .home .hero h1{max-width:none;font-size:clamp(2.75rem,.5rem + 4.6vw,5rem);text-wrap:nowrap}
+  .home .hero h1 .ln{white-space:nowrap}
+  .home .hero .lead{max-width:min(100%,62rem);text-wrap:balance}
+}
+/* .vis with irregular LED cells drawn by site.js: no square grid, no flat rectangle */
+.vis.has-vled{background:none}
+.vis.has-vled::after,.vis.has-vled::before{display:none}
+.vis>.vled{position:absolute;inset:0;z-index:0;pointer-events:none}
