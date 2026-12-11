@@ -24,9 +24,9 @@
     for(r=0;r<11;r++)dots.push('.................');
     var put=function(gx,gy){for(var i=0;i<5;i++)dots[gy+i]=dots[gy+i].slice(0,gx)+D[i]+dots[gy+i].slice(gx+5)};
     put(6,0);put(2,6);put(10,6);
-    /* all three icons share one 17x11 box: ruler (outlined bar with ticks hanging from the top edge), three dots, popup window */
+    /* all three icons share one 17x11 box: ruler (lit bar with dark ticks from the top edge, like the app icon in reverse), three dots, popup window */
     var GL=[
-      ['.................','.................','#################','#.#.#.#.#.#.#.#.#','#...#...#...#...#','#.......#.......#','#...............#','#################','#################','.................','.................'],
+      ['.................','.................','#################','##.#.#.#.#.#.#.##','####.###.###.####','########.########','#################','#################','#################','.................','.................'],
       dots,
       ['#############.#.#','##############.##','#############.#.#','.................','#################','#################','#################','#################','#################','#################','#################']];
     var cols,rows,cell,img,jit,sp,R,gl,raf=0,last=0,seen=true,tx=-99,ty=-99,px=-99,py=-99,pc=[150,170,200],rt,
@@ -269,4 +269,63 @@
       }
     });
   });
+  /* ---------- irregular LED cells behind each app preview (.vis) ----------
+     Replaces the even CSS grid: cells keep the bloom from the top centre, but their brightness
+     varies cell by cell and the edges dissolve unevenly, like the field at the top of the page.
+     The cursor lights nearby cells in the app's colour. One static draw, redrawn only on pointer moves. */
+  (function(){
+    var hh=function(i){i=Math.imul(i^(i>>>16),0x45d9f3b);i=Math.imul(i^(i>>>16),0x45d9f3b);return((i^(i>>>16))>>>0)/4294967296};
+    var all=[];
+    each('.vis',function(v,n){
+      var host=v.closest('[data-led]'),a=COL[host?+host.dataset.led||0:0]||COL[0],
+          cv=d.createElement('canvas'),g=cv.getContext&&cv.getContext('2d');
+      if(!g)return;
+      cv.className='vled';cv.setAttribute('aria-hidden','true');v.insertBefore(cv,v.firstChild);v.classList.add('has-vled');
+      var W=0,H=0,c=7,cols=0,rows=0,base=null,mx=0,my=0,on=false,q=0,seed=(n+1)*7919;
+      var build=function(){
+        var r=v.getBoundingClientRect();if(!r.width||!r.height)return;
+        W=r.width;H=r.height;c=parseFloat(getComputedStyle(v).getPropertyValue('--c'))||7;
+        var dpr=Math.min(2,window.devicePixelRatio||1);
+        cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';g.setTransform(dpr,0,0,dpr,0,0);
+        cols=Math.ceil(W/c);rows=Math.ceil(H/c);base=new Float32Array(cols*rows);
+        var vn=function(px,py){var x0=Math.floor(px),y0=Math.floor(py),fx=px-x0,fy=py-y0,
+              l=function(a,b){return hh(seed*3+(a+97)*7919+(b+31)*104729)};
+            fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);
+            return (l(x0,y0)*(1-fx)+l(x0+1,y0)*fx)*(1-fy)+(l(x0,y0+1)*(1-fx)+l(x0+1,y0+1)*fx)*fy};
+        for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){
+          var i=y*cols+x,nx=(x+.5)/cols,ny=(y+.5)/rows,k=seed+i*31,
+              blob=Math.exp(-(Math.pow((nx-.5)/.32,2)+Math.pow((ny-.4)/.5,2))),
+              lf=vn(x/5.5,y/5.5),
+              shape=blob*(.35+1.1*lf),
+              edge=Math.max(0,Math.min(1,Math.min(nx,1-nx,ny,1-ny)/.16+(hh(k+3)-.5)*.8)),
+              jit=.2+.8*Math.pow(hh(k+11),.9),
+              val=shape*edge*jit;
+          if(edge>.4&&hh(k+17)<.012)val=Math.max(val,.3+.35*hh(k+23)); /* sparse bright specks */
+          if(val<.07)val=(shape*edge>.1&&hh(k+29)<.6)?-1:0; /* faint unlit cell inside the blob, nothing outside it */
+          base[i]=val>0?Math.round(val*7)/7:val;
+        }
+        draw();
+      };
+      var draw=function(){
+        q=0;if(!base)return;g.clearRect(0,0,W,H);
+        var s=c-2,rad=Math.max(W,H)*.16,k2=1/(2*rad*rad);
+        for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){
+          var i=y*cols+x,b=base[i];
+          if(on){var dx=x*c+c/2-mx,dy=y*c+c/2-my,e=Math.exp(-(dx*dx+dy*dy)*k2);if(e>.04){var j=.35+.65*hh(seed+i*31+41);b=Math.max(b,0)+Math.round(e*j*5)/5*.8}}
+          if(b===-1){g.fillStyle='rgba(255,255,255,.028)';g.fillRect(x*c+2,y*c+2,s,s);continue}
+          if(b<.03)continue;
+          g.fillStyle='rgba('+a[0]+','+a[1]+','+a[2]+','+Math.min(.9,.06+b*.8)+')';
+          g.fillRect(x*c+2,y*c+2,s,s);
+        }
+      };
+      var ask=function(){if(!q)q=requestAnimationFrame(draw)};
+      if(fine.matches&&host){
+        host.addEventListener('pointermove',function(e){var r=v.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;on=true;ask()},{passive:true});
+        host.addEventListener('pointerleave',function(){on=false;ask()});
+      }
+      all.push(build);build();
+    });
+    var t=0;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){all.forEach(function(f){f()})},150)});
+    if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){all.forEach(function(f){f()})});
+  })();
 })();
