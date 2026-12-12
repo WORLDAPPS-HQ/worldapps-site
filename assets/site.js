@@ -174,12 +174,12 @@
     fms:[['',1100,[234,204]],['',650,'.fm-fh .fm-in'],['fs-fh',200,0,1],['fs-fh fs-h',900],
         ['fs-h',650,'.fm-fw .fm-in'],['fs-h fs-fw',200,0,1],['fs-h fs-fw fs-w',800],
         ['fs-h fs-w',650,'.fm-o1'],['fs-h fs-w fs-x',750,0,1],['fs-h fs-w fs-x',650,'.fm-go'],['fs-h fs-w fs-x fs-go',300,0,1],
-        ['fs-h fs-w fs-x fs-res',1500,[234,204]],['fs-h fs-w fs-x fs-res fs-hl',1600],['fs-h fs-w fs-x fs-res fs-hl fs-fold',3000]],
+        ['fs-h fs-w fs-x fs-res',1500,[234,204]],['fs-h fs-w fs-x fs-res fs-hl',1600],['fs-h fs-w fs-x fs-res fs-hl fs-fold',3000],['fs-sb sb1',1300,[236,214]],['fs-sb sb0',330],['fs-sb sb2',330],['fs-sb sb3',330],['fs-sb sb4',330],['fs-sb sb5',330],['fs-sb sb6',330],['fs-sb sb7',330],['fs-sb sb8',330],['fs-sb sb9',330],['fs-sb sb10',330],['fs-sb sb11',330],['fs-sb sb1',900]],
     /* Option Dots page only: tap Sand on the card, open the card into its product page (Sand still picked),
        then tap Sage, Rose and Navy there; each tap switches the photo. The page folds back into the card. */
     ods:[['oc0',1200,[214,176]],['oc0',650,'.ods-cd .ods-d1'],['oc1',1300,0,1],['oc1',650,'.ods-cd .ods-ph'],
         ['oc1 pg',1500,0,1],['oc1 pg',650,'.ods-pg .ods-d2'],['oc2 pg',1400,0,1],['oc2 pg',650,'.ods-pg .ods-d3'],
-        ['oc3 pg',1500,0,1],['oc3 pg',650,'.ods-pg .ods-d0'],['oc0 pg',1400,0,1],['oc0',1000,[214,176]]]
+        ['oc3 pg',1500,0,1],['oc3 pg',650,'.ods-pg .ods-d0'],['oc0 pg',1100,0,1],['oc0 pg shp sh0',420,[226,200]],['oc0 pg shp sh1',320],['oc0 pg shp sh2',320],['oc0 pg shp sh3',320],['oc0 pg shp sh4',320],['oc0 pg shp sh5',320],['oc0 pg shp sh6',320],['oc0 pg shp sh7',320],['oc0 pg shp sh8',320],['oc0 pg shp sh9',320],['oc0 pg shp sh10',320],['oc0 pg',700],['oc0',1000,[214,176]]]
   };
   var STILL={sc:'open cn u-cm hl-on',od:'c1 pat',wp:'s-p1 dim',wp2:'s-p1 dim',fms:'fs-h fs-w fs-x fs-res fs-hl fs-fold',ods:'oc1 pg'};
   each('[data-scene]',function(v){

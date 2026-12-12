@@ -779,3 +779,82 @@ a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
 .sf-h b,.pu .pp>b,.pg-n>b,.pg-s b{color:#2f3d35}
 /* every image card the same size: no smaller second card (owner 2026-12-11) */
 .pair .media .shot:nth-child(2),.pair .media .phone-stage:nth-child(2){width:100%;justify-self:stretch}
+
+/* Option Dots hero: a fast run through real dot shapes from the app (dot-shapes.json), on the product page dots */
+.ods-shl{position:absolute;left:18px;bottom:22px;z-index:5;display:grid;padding:3px 7px;border-radius:9px;background:rgba(91,147,255,.16);box-shadow:inset 0 0 0 1px rgba(91,147,255,.45);color:#cfe0ff;font:600 7px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:0;transform:translateY(-4px);transition:opacity .2s ease,transform .3s var(--enter)}
+.ods-shl em{grid-area:1/1;font-style:normal;opacity:0}
+.shp .ods-shl{opacity:1;transform:none}
+.shp .ods-pg .ods-rg{opacity:0}
+.shp .ods-pg .ods-ds{gap:6px}
+.shp .ods-pg .ods-ds i{width:15px;height:15px;border-radius:0;box-shadow:none;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:transform .2s var(--enter)}
+.sh0 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 21.5C5 16.6 1.5 12.7 1.5 8.5c0-3.4 2.6-6 5.8-6 2 0 3.7 1.1 4.7 2.7 1-1.6 2.7-2.7 4.7-2.7 3.2 0 5.8 2.6 5.8 6 0 4.2-3.5 8.1-10.5 13Z%22/%3E%3C/svg%3E")}
+.sh0 .ods-shl em:nth-child(1){opacity:1}
+.sh1 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 1.6l3.1 6.8 7.4.8-5.6 5 1.6 7.4L12 17.8 5.5 21.6l1.6-7.4-5.6-5 7.4-.8Z%22/%3E%3C/svg%3E")}
+.sh1 .ods-shl em:nth-child(2){opacity:1}
+.sh2 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M7.15 5.92a4.9 4.9 0 1 1 9.7 0 4.9 4.9 0 1 1 3 9.23A4.9 4.9 0 1 1 12 20.86a4.9 4.9 0 1 1-7.85-5.71 4.9 4.9 0 1 1 3-9.23Z%22/%3E%3C/svg%3E")}
+.sh2 .ods-shl em:nth-child(3){opacity:1}
+.sh3 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M6.5 19.5c-2.8 0-5-2.1-5-4.8 0-2.4 1.8-4.4 4.2-4.7.6-3.4 3.2-5.5 6.5-5.5 3.4 0 6.2 2.5 6.6 5.8 2.3.3 3.7 2.2 3.7 4.5 0 2.6-2.1 4.7-4.7 4.7Z%22/%3E%3C/svg%3E")}
+.sh3 .ods-shl em:nth-child(4){opacity:1}
+.sh4 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.6 1.8a10.5 10.5 0 1 0 7.6 13.8A8.4 8.4 0 0 1 14.6 1.8Z%22/%3E%3C/svg%3E")}
+.sh4 .ods-shl em:nth-child(5){opacity:1}
+.sh5 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M5.9 16.6a6.1 5.2 0 1 1 12.2 0 6.1 5.2 0 1 1-12.2 0ZM2.1 11.4A2.3 2.9-20 1 1 6.5 9.8a2.3 2.9-20 1 1-4.4 1.6Zm4-5.8a2.5 3.1-5 1 1 5-.4 2.5 3.1-5 1 1-5 .4Zm6.8-.4a2.5 3.1 5 1 1 5 .4 2.5 3.1 5 1 1-5-.4Zm4.6 4.6a2.3 2.9 20 1 1 4.4 1.6 2.3 2.9 20 1 1-4.4-1.6Z%22/%3E%3C/svg%3E")}
+.sh5 .ods-shl em:nth-child(6){opacity:1}
+.sh6 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M2.7 4.4a5.6 4.3 40 1 1 8.6 7.2A5.6 4.3 40 1 1 2.7 4.4Zm10 7.2a5.6 4.3-40 1 1 8.6-7.2 5.6 4.3-40 1 1-8.6 7.2ZM4.2 19.4A4.4 3.3-40 1 1 11 13.8a4.4 3.3-40 1 1-6.8 5.6ZM13 13.8a4.4 3.3 40 1 1 6.8 5.6A4.4 3.3 40 1 1 13 13.8ZM12 5.2A7.4 1.5 90 1 1 12 20 7.4 1.5 90 1 1 12 5.2Z%22/%3E%3C/svg%3E")}
+.sh6 .ods-shl em:nth-child(7){opacity:1}
+.sh7 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M2.6 7.6L7.4 12 12 4.2 16.6 12l4.8-4.4L19.6 20.8l-15.2 0ZM1 7A1.6 1.6 0 1 1 4.2 7 1.6 1.6 0 1 1 1 7Zm9.3-3.8a1.7 1.7 0 1 1 3.4 0 1.7 1.7 0 1 1-3.4 0ZM19.8 7A1.6 1.6 0 1 1 23 7a1.6 1.6 0 1 1-3.2 0Z%22/%3E%3C/svg%3E")}
+.sh7 .ods-shl em:nth-child(8){opacity:1}
+.sh8 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M8.2 2.5 2.6 5.1 1 10.2l4.2 1.4V22h13.6V11.6l4.2-1.4-1.6-5.1-5.6-2.6c-.8 1.9-2.2 2.9-3.8 2.9S9 4.4 8.2 2.5Z%22/%3E%3C/svg%3E")}
+.sh8 .ods-shl em:nth-child(9){opacity:1}
+.sh9 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 1.5c.9 5.6 4.9 9.6 10.5 10.5-5.6.9-9.6 4.9-10.5 10.5-.9-5.6-4.9-9.6-10.5-10.5C7.1 11.1 11.1 7.1 12 1.5Z%22/%3E%3C/svg%3E")}
+.sh9 .ods-shl em:nth-child(10){opacity:1}
+.sh10 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M4.8 15.3a7.2 7.2 0 1 1 14.4 0 7.2 7.2 0 1 1-14.4 0ZM5.9 6.9a2.5 5.3-8 1 1 5-.6 2.5 5.3-8 1 1-5 .6Zm7.2-.6a2.5 5.3 8 1 1 5 .6 2.5 5.3 8 1 1-5-.6Z%22/%3E%3C/svg%3E")}
+.sh10 .ods-shl em:nth-child(11){opacity:1}
+
+/* Size Charts hero: the app's 12 size-button shapes in a fast run on a product page (shape names from the Size Buttons tab) */
+.fsb{position:absolute;inset:0;z-index:6;display:grid;grid-template-columns:44% 1fr;gap:12px;padding:16px 14px;background:#0d0d0f;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .5s var(--enter);pointer-events:none}
+.fs-sb .fsb{opacity:1;transform:none}
+.fsb-ph{display:grid;place-items:center;border-radius:6px;background:#17171a}
+.fsb-ph svg{width:78%}
+.fsb-in{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-top:6px}
+.fsb-in b{font-size:11px;font-weight:600;color:var(--ink)}
+.fsb-pr{font-size:8px;color:var(--soft)}
+.fsb-in small{margin-top:6px;font-size:7px;color:var(--soft)}
+.fsb-bt{--r:999px;--gp:5px;display:flex;gap:var(--gp)}
+.fsb-bt i{display:grid;place-items:center;min-width:var(--w,22px);height:var(--h,18px);padding:0 5px;box-sizing:border-box;border:1px solid rgba(255,255,255,.32);border-radius:var(--r);font:600 7px/1 var(--sans);font-style:normal;color:var(--ink);transition:border-radius .18s ease,min-width .18s ease,transform .18s ease}
+.fsb-bt i.on{background:rgb(var(--g));border-color:rgb(var(--g));color:#0b1a12}
+.fsb-ad,.fsb-sc{display:grid;place-items:center;width:100%;height:17px;margin-top:5px;border-radius:3px;font-size:7px;font-weight:600}
+.fsb-ad{box-shadow:inset 0 0 0 1px rgba(255,255,255,.32);color:var(--ink)}
+.fsb-sc{margin-top:2px;background:#ededef;color:#111}
+.fsb-nm{position:absolute;left:14px;bottom:12px;display:grid;padding:3px 7px;border-radius:9px;background:rgba(80,208,138,.14);box-shadow:inset 0 0 0 1px rgba(80,208,138,.45);color:#c9f2da;font:600 7px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.fsb-nm em{grid-area:1/1;font-style:normal;opacity:0}
+.sb1 .fsb-bt{--r:4px}
+.sb2 .fsb-bt{--r:0}
+.sb3 .fsb-bt{--r:2px}.sb3 .fsb-bt i{transform:skewX(-14deg)}
+.sb4 .fsb-bt,.sb5 .fsb-bt,.sb10 .fsb-bt{--gp:0px;--r:0}
+.sb4 .fsb-bt i+i,.sb5 .fsb-bt i+i,.sb10 .fsb-bt i+i{margin-left:-1px}
+.sb4 .fsb-bt i:first-child{border-radius:4px 0 0 4px}.sb4 .fsb-bt i:last-child{border-radius:0 4px 4px 0}
+.sb5 .fsb-bt i:first-child{border-radius:999px 0 0 999px}.sb5 .fsb-bt i:last-child{border-radius:0 999px 999px 0}
+.sb6 .fsb-bt{--r:2px;--gp:7px;--w:25px;--h:22px}
+.sb7 .fsb-bt i{border-radius:8px 0 8px 0}
+.sb8 .fsb-bt{--r:38%;--w:21px;--h:21px}
+.sb9 .fsb-bt{--w:31px}
+.sb11 .fsb-bt{--r:5px 5px 0 0}.sb11 .fsb-bt i{border-bottom-width:2px}
+.sb0 .fsb-nm em:nth-child(1){opacity:1}
+.sb1 .fsb-nm em:nth-child(2){opacity:1}
+.sb2 .fsb-nm em:nth-child(3){opacity:1}
+.sb3 .fsb-nm em:nth-child(4){opacity:1}
+.sb4 .fsb-nm em:nth-child(5){opacity:1}
+.sb5 .fsb-nm em:nth-child(6){opacity:1}
+.sb6 .fsb-nm em:nth-child(7){opacity:1}
+.sb7 .fsb-nm em:nth-child(8){opacity:1}
+.sb8 .fsb-nm em:nth-child(9){opacity:1}
+.sb9 .fsb-nm em:nth-child(10){opacity:1}
+.sb10 .fsb-nm em:nth-child(11){opacity:1}
+.sb11 .fsb-nm em:nth-child(12){opacity:1}
+.fsb{align-items:center}
+.fsb-ph{aspect-ratio:1/1.05}
+.fsb-in{padding-top:0}
+.fsb-bt i{--w0:20px;min-width:var(--w,var(--w0))}
+.sb6 .fsb-bt{--gp:5px;--w:23px}
+.sb9 .fsb-bt{--gp:3px;--w:26px}
+.sb8 .fsb-bt{--w:20px;--h:20px}
