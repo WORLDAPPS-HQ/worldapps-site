@@ -1174,3 +1174,7 @@ footer{margin-top:clamp(16px,3vh,40px)}
 footer{margin-top:clamp(40px,6vh,72px)}
 .ft-top{padding-block:clamp(64px,10vh,104px) 52px}
 .ft-bot{padding-block:28px clamp(40px,6vh,64px)}
+/* app pages (owner 2026-12-12): preview images keep their hover light but no longer drift with the cursor; text cards keep the drift */
+body:not(.home) .shot.tilt,body:not(.home) .vis .tilt{transform:none}
+/* ...except phone screen previews, which keep drifting with the cursor (owner 2026-12-12) */
+body:not(.home) .shot.tilt:has(img[src*="phone"]),body:not(.home) .phone-stage .tilt{transform:translate3d(calc(var(--tx)*var(--tp,4px)),calc(var(--ty)*var(--tp,4px)),0)}
