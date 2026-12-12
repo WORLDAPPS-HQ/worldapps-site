@@ -1168,9 +1168,6 @@ footer{margin-top:clamp(48px,8vh,96px);border-top:1px solid var(--rule)}
 @media (max-width:400px){.ft-cols{grid-template-columns:1fr}}
 footer{margin-top:clamp(16px,3vh,40px)}
 .home .bsw-02{padding-bottom:clamp(48px,7vh,80px)}
-/* Popups previews: the store sits in soft black and white; only the popups keep colour */
-.pu .sf,.pgp .pg-s{filter:grayscale(1) contrast(.88) brightness(1.04)}
-.pu .dimr{background:rgba(28,28,30,.4)}
 /* more air (owner 2026-12-12): The apps -> How they're built, How they're built -> footer, and inside the footer */
 .home #apps{padding-bottom:clamp(64px,9vh,104px)}
 .home .bsw-02{padding-top:clamp(56px,8vh,96px);padding-bottom:clamp(88px,12vh,136px)}
@@ -1210,3 +1207,20 @@ body:not(.home) .shot.tilt:has(img[src*="phone"]),body:not(.home) .phone-stage .
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:640px){.cty-tabs{border-radius:16px}.cty-tabs label{padding:7px 12px}}
 .cty-t .us{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:8px 0 12px -10px rgba(0,0,0,.8)}
+/* Popups page hero: the made-up "Pale Indigo" jeans store, very light, with each popup type in its own colour (owner 2026-12-12).
+   Same colours as the capture shots. Scoped to the Popups page so the home card keeps its original look. */
+.app-wp .pu{background:#fbfaf7}
+.app-wp .sf-b{background:#eef2f6}
+.app-wp .sf-c,.app-wp .sf-b span{background:#2b2b2b;color:#fbfaf7}
+.app-wp .sf-h b,.app-wp .pu .pp>b,.app-wp .pg-n>b,.app-wp .pg-s b{color:#2b2b2b}
+.app-wp .pu .pp,.app-wp .pu .pcb,.app-wp .pg-n{background:#fff}
+.app-wp .pu .k1 .cta{background:#2f3e66;color:#fff}
+.app-wp .pu .k2 .cta{background:#1f6f6b;color:#fff}
+.app-wp .pu .k2 .done{background:#e2f0ef;color:#1f6f6b}
+.app-wp .pu .k3 .cta{background:#e3654b;color:#2b2b2b}
+.app-wp .pu .k3 .cd{box-shadow:inset 0 0 0 1.5px #e3654b}
+.app-wp .pu .pcb .cta{background:#b5583a;color:#fff}
+.app-wp .pu .ab{background:#4e6b57;color:#fff}
+.app-wp .pu .ab .x{color:#fff}
+.app-wp .pg-b{background:#6b3f63;color:#fff}
+.app-wp .pg-c,.app-wp .pgp .ca{background:#fff;color:#2b2b2b}
