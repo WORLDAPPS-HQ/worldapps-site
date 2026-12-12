@@ -967,3 +967,8 @@ a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
   transition:transform .35s var(--enter),box-shadow .2s var(--ease),opacity .7s var(--enter) var(--rd,0s),translate .8s var(--enter) var(--rd,0s),--mx .22s var(--ease),--my .22s var(--ease)}
 .plan>.vled{position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none}
 .plan>:not(.vled){position:relative;z-index:1}
+/* cards no longer tilt: they drift a few pixels toward the cursor and ease back (owner 2026-12-12) */
+.tilt{transform:translate3d(calc(var(--tx)*var(--tp,4px)),calc(var(--ty)*var(--tp,4px)),0);transition:transform .7s var(--enter)}
+.ft{transition:box-shadow .2s var(--ease),opacity .7s var(--enter) var(--rd,0s),translate .8s var(--enter) var(--rd,0s),transform .7s var(--enter),--mx .22s var(--ease),--my .22s var(--ease)}
+/* plan cards stay put: LED cells and cursor light only */
+.plan,.plan:hover{transform:none}
