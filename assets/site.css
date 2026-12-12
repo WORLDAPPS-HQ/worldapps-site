@@ -1150,7 +1150,7 @@ a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
 @keyframes bsw2-drop2{0%,36%{opacity:0;transform:translateY(0)}40%{opacity:1}70%{opacity:1;transform:translateY(100%)}76%,100%{opacity:0;transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){.bsw-02 *{animation:none!important}}
 /* home spacing (owner 2026-12-12): headline sits closer to the LED field; less space between The apps and How they're built */
-.home .hero{min-height:min(calc(100svh - var(--bar)),760px)!important}
+.home .hero{min-height:min(calc(100svh - var(--bar)),830px)!important}
 .home #apps{padding-bottom:clamp(40px,6vh,64px)}
 .home .bsw-02{padding-top:clamp(40px,6vh,72px)}
 @media (max-width:640px){.home .hero{min-height:auto!important}}
@@ -1168,3 +1168,9 @@ footer{margin-top:clamp(48px,8vh,96px);border-top:1px solid var(--rule)}
 @media (max-width:400px){.ft-cols{grid-template-columns:1fr}}
 footer{margin-top:clamp(16px,3vh,40px)}
 .home .bsw-02{padding-bottom:clamp(48px,7vh,80px)}
+/* more air (owner 2026-12-12): The apps -> How they're built, How they're built -> footer, and inside the footer */
+.home #apps{padding-bottom:clamp(64px,9vh,104px)}
+.home .bsw-02{padding-top:clamp(56px,8vh,96px);padding-bottom:clamp(88px,12vh,136px)}
+footer{margin-top:clamp(40px,6vh,72px)}
+.ft-top{padding-block:clamp(64px,10vh,104px) 52px}
+.ft-bot{padding-block:28px clamp(40px,6vh,64px)}
