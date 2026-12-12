@@ -858,3 +858,4 @@ a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
 .sb6 .fsb-bt{--gp:5px;--w:23px}
 .sb9 .fsb-bt{--gp:3px;--w:26px}
 .sb8 .fsb-bt{--w:20px;--h:20px}
+.fsb-bt i{transition:border-radius .3s var(--enter),min-width .3s var(--enter),transform .3s var(--enter)}
