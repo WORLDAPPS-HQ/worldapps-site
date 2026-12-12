@@ -777,3 +777,5 @@ a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
 .pu .ab .x{color:#fbf8f3}
 .sf-b{background:#ece6dd}
 .sf-h b,.pu .pp>b,.pg-n>b,.pg-s b{color:#2f3d35}
+/* every image card the same size: no smaller second card (owner 2026-12-11) */
+.pair .media .shot:nth-child(2),.pair .media .phone-stage:nth-child(2){width:100%;justify-self:stretch}
