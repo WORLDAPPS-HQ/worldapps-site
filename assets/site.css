@@ -954,3 +954,10 @@ a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
 .sb8 .fsb-bt{--w:20px;--h:20px}
 .fsb-bt i{transition:border-radius .3s var(--enter),min-width .3s var(--enter),transform .3s var(--enter)}
 .fsb-bt i{transition:none}
+/* yearly price label: 20% off (owner 2026-12-11) */
+.plan .note .off{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:rgba(var(--a),.14);box-shadow:inset 0 0 0 1px rgba(var(--a),.4);color:rgb(var(--a));font-style:normal;font-size:.78em;font-weight:600;line-height:1.5;white-space:nowrap}
+/* feature cards: irregular LED cells behind each card, lit near the cursor, with a small tilt (owner 2026-12-11) */
+.ft{--vk:.3;--td:3deg;--tp:3px;overflow:hidden;
+  transition:box-shadow .2s var(--ease),opacity .7s var(--enter) var(--rd,0s),translate .8s var(--enter) var(--rd,0s),transform .35s var(--enter),--mx .22s var(--ease),--my .22s var(--ease)}
+.ft>.vled{position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none}
+.ft>:not(.vled){position:relative;z-index:1}
