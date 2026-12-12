@@ -129,32 +129,133 @@
     </div>
   </section>
 
-  <section class="why" id="why" aria-labelledby="why-h">
+  <section class="bsw-02" id="why" aria-labelledby="bsw02-h">
     <div class="wrap">
-      <p class="label mono rv">How they're built <span>01 — 03</span></p>
-      <h2 class="state rv" id="why-h">Built the same way, <strong>all three.</strong></h2>
-      <div class="cols">
-        <div class="rv"><span class="mono">01</span>
-          <div class="fx" aria-hidden="true"><div class="win"><i class="ld"></i><span class="bk"></span><span class="bar7"></span><span class="bar5"></span><span class="tl"><i></i><i></i><i></i></span></div></div>
-          <h3>Fast pages</h3><p>Your theme draws the app on the server. No extra calls to our servers while a page opens, so your store stays quick.</p></div>
-        <div class="rv" style="--rd:.1s"><span class="mono">02</span>
-          <div class="fx" aria-hidden="true"><div class="pl"><span class="tk"></span><span class="ln"><b>Free</b><i><u></u></i></span><span class="ln"><b>Basic</b><i><u></u></i></span><span class="ln"><b>Pro</b><i><u></u></i></span></div></div>
-          <h3>Prices that don't surprise you</h3><p>A free plan and two flat paid plans, billed by Shopify. No usage charges, no automatic upgrades.</p></div>
-        <div class="rv" style="--rd:.2s"><span class="mono">03</span>
-          <div class="fx sg" aria-hidden="true"><div class="board"></div></div>
-          <h3>Made in a real store first</h3><p>Each app started inside our own baby and kids store, Parks Baby, and runs there every day.</p></div>
+      <p class="label mono">How they're built <span>01 — 03</span></p>
+      <h2 class="b-h" id="bsw02-h"><span class="l1">Built the same way,</span> <span class="l2">all three.</span></h2>
+
+      <div class="b-top">
+        <div>
+          <p class="b-intro">World Size Charts, World Option Dots and World Popups follow the same three rules. Here is what each one means for your store.</p>
+          <div class="b-icons"><img src="/assets/img/icon-size-charts.png" alt="World Size Charts" width="44" height="44"><img src="/assets/img/icon-option-dots.png" alt="World Option Dots" width="44" height="44"><img src="/assets/img/icon-popups.png" alt="World Popups" width="44" height="44"></div>
+        </div>
+        <ol class="b-idx" aria-label="The three rules">
+          <li><a href="#bsw02-fast"><span class="mono">01</span><span>Fast pages</span></a></li>
+          <li><a href="#bsw02-price"><span class="mono">02</span><span>Prices that don't surprise you</span></a></li>
+          <li><a href="#bsw02-live"><span class="mono">03</span><span>Running on a live store</span></a></li>
+        </ol>
+      </div>
+
+      <div class="b-rows">
+        <article class="b-row" id="bsw02-fast" aria-labelledby="bsw02-h1">
+          <div class="b-txt">
+            <span class="b-n mono">01</span>
+            <h3 id="bsw02-h1">Fast pages</h3>
+            <p class="b-lead">Your theme draws the app on the server, in Liquid, while the page loads. Nothing extra is fetched from our servers while a page opens, so your store stays quick.</p>
+            <dl class="b-dl">
+              <div><dt><i style="--a:var(--g)"></i>Size Charts</dt><dd>The chart loads with the product page. It calls no outside server.</dd></div>
+              <div><dt><i style="--a:var(--b)"></i>Option Dots</dt><dd>The dots are drawn in Liquid with the page. Color photos load only when a shopper points or taps.</dd></div>
+            </dl>
+          </div>
+          <div class="b-vis" data-bsw-run aria-hidden="true">
+            <div class="flow">
+              <div class="nd na"><span class="tag">Shopper</span><b>Opens a product page</b></div>
+              <span class="ln l1"><i></i></span>
+              <div class="nd nb"><span class="tag">Your theme · Liquid</span><b>Draws the app on the server</b>
+                <span class="chips"><em style="--a:var(--g)">Size chart</em><em style="--a:var(--b)">Option dots</em><em style="--a:var(--r)">Popup</em></span></div>
+              <span class="ln l2"><i></i></span>
+              <div class="nd nc"><span class="tag">Page</span><b>Arrives with the app in it</b></div>
+              <span class="cut"></span>
+              <div class="nd nx"><span class="tag">World servers</span><b>No extra calls while the page opens</b></div>
+            </div>
+            <div class="flow-foot"><span class="tag">One trip: page and app together</span><span class="tag">Color photos: on point or tap</span></div>
+          </div>
+        </article>
+
+        <article class="b-row" id="bsw02-price" aria-labelledby="bsw02-h2">
+          <div class="b-txt">
+            <span class="b-n mono">02</span>
+            <h3 id="bsw02-h2">Prices that don't surprise you</h3>
+            <p class="b-lead">Every app has a Free plan and two flat paid plans. No usage charges and no automatic upgrades, so the price you pick is the price you pay.</p>
+            <dl class="b-dl">
+              <div><dt><i style="--a:var(--g)"></i>Pay yearly</dt><dd>Size Charts and Option Dots cost 20% less when you pay for a year, shown as the monthly price.</dd></div>
+              <div><dt><i style="--a:var(--r)"></i>Free trial</dt><dd>Every Basic plan starts with a 30-day free trial. Pro has no trial.</dd></div>
+            </dl>
+          </div>
+          <div class="b-vis b-price">
+            <table class="pt">
+              <thead><tr><th scope="col"><span class="sr">App</span></th><th scope="col">Free</th><th scope="col">Basic</th><th scope="col">Pro</th></tr></thead>
+              <tbody>
+                <tr style="--a:var(--g)"><th scope="row"><span><img src="/assets/img/icon-size-charts.png" alt="" width="28" height="28">Size Charts</span></th>
+                  <td><b>$0</b></td><td><b>$4.99<small>/mo</small></b><small>$3.99/mo paid yearly</small><small class="trial">30-day free trial</small></td><td><b>$6.99<small>/mo</small></b><small>$5.59/mo paid yearly</small></td></tr>
+                <tr style="--a:var(--b)"><th scope="row"><span><img src="/assets/img/icon-option-dots.png" alt="" width="28" height="28">Option Dots</span></th>
+                  <td><b>$0</b></td><td><b>$4.99<small>/mo</small></b><small>$3.99/mo paid yearly</small><small class="trial">30-day free trial</small></td><td><b>$6.99<small>/mo</small></b><small>$5.59/mo paid yearly</small></td></tr>
+                <tr style="--a:var(--r)"><th scope="row"><span><img src="/assets/img/icon-popups.png" alt="" width="28" height="28">Popups</span></th>
+                  <td><b>$0</b></td><td><b>$4.99<small>/mo</small></b><small class="trial">30-day free trial</small></td><td><b>$9.99<small>/mo</small></b></td></tr>
+              </tbody>
+            </table>
+            <div class="pt-links">
+              <a href="/size-charts/#plans">Size Charts plans <b aria-hidden="true">→</b></a>
+              <a href="/option-dots/#plans">Option Dots plans <b aria-hidden="true">→</b></a>
+              <a href="/popups/#plans">Popups plans <b aria-hidden="true">→</b></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="b-row" id="bsw02-live" aria-labelledby="bsw02-h3">
+          <div class="b-txt">
+            <span class="b-n mono">03</span>
+            <h3 id="bsw02-h3">Running on a live store</h3>
+            <p class="b-lead">Each app runs every day on a real, live store. And each one keeps getting updates.</p>
+            <dl class="b-dl">
+              <div><dt><i style="--a:var(--g)"></i>Every day</dt><dd>All three apps are switched on and working on a live store.</dd></div>
+              <div><dt><i style="--a:var(--b)"></i>Updates</dt><dd>New updates keep shipping to every app.</dd></div>
+            </dl>
+          </div>
+          <div class="b-vis" data-bsw-run aria-hidden="true">
+            <div class="lv">
+              <span class="hd tag">App</span>
+              <span class="hd wk days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></span>
+              <span class="hd tag stc">Status</span>
+
+              <span class="app"><img src="/assets/img/icon-size-charts.png" alt="" width="28" height="28">Size Charts</span>
+              <span class="wk" style="--a:var(--g)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="b-st stc" style="--a:var(--g)">Live</span>
+
+              <span class="app"><img src="/assets/img/icon-option-dots.png" alt="" width="28" height="28">Option Dots</span>
+              <span class="wk" style="--a:var(--b)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="b-st stc" style="--a:var(--b)">Live</span>
+
+              <span class="app"><img src="/assets/img/icon-popups.png" alt="" width="28" height="28">Popups</span>
+              <span class="wk" style="--a:var(--r)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="b-st stc" style="--a:var(--r)">Live</span>
+            </div>
+            <div class="up"><span class="tag">Updates</span><span class="rail"><i style="--a:var(--g)"></i><i style="--a:var(--b)"></i><i style="--a:var(--r)"></i></span><span class="tag">Live store</span></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap"><div class="foot">
-    <small>© 2026 Family Parks LLC</small>
-    <nav aria-label="Footer">
-      <a href="/size-charts/">Size Charts</a><a href="/option-dots/">Option Dots</a><a href="/popups/">Popups</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a>
-    </nav>
-  </div></div>
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a class="brand" href="/" aria-label="World, home"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>World</a>
+        <p>Small apps for Shopify stores, made by Family Parks LLC.</p>
+      </div>
+      <nav class="ft-cols" aria-label="Footer">
+        <div><h2>Apps</h2><a href="/size-charts/">World Size Charts</a><a href="/option-dots/">World Option Dots</a><a href="/popups/">World Popups</a></div>
+        <div><h2>Help</h2><a href="/support/">Support</a><a href="mailto:hello@worldapps.app">hello@worldapps.app</a></div>
+        <div><h2>Legal</h2><a href="/privacy/">Privacy Policy</a></div>
+      </nav>
+    </div>
+    <div class="ft-bot">
+      <small>© 2026 Family Parks LLC. All rights reserved.</small>
+      <small>Shopify is a trademark of Shopify Inc.</small>
+    </div>
+  </div>
 </footer>
 </body>
 </html>
