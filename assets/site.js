@@ -174,7 +174,7 @@
     fms:[['',1100,[234,204]],['',650,'.fm-fh .fm-in'],['fs-fh',200,0,1],['fs-fh fs-h',900],
         ['fs-h',650,'.fm-fw .fm-in'],['fs-h fs-fw',200,0,1],['fs-h fs-fw fs-w',800],
         ['fs-h fs-w',650,'.fm-o1'],['fs-h fs-w fs-x',750,0,1],['fs-h fs-w fs-x',650,'.fm-go'],['fs-h fs-w fs-x fs-go',300,0,1],
-        ['fs-h fs-w fs-x fs-res',1500,[234,204]],['fs-h fs-w fs-x fs-res fs-hl',1600],['fs-h fs-w fs-x fs-res fs-hl fs-fold',3000],['fs-sb sb1',1300,[236,214]],['fs-sb sb0',330],['fs-sb sb2',330],['fs-sb sb3',330],['fs-sb sb4',330],['fs-sb sb5',330],['fs-sb sb6',330],['fs-sb sb7',330],['fs-sb sb8',330],['fs-sb sb9',330],['fs-sb sb10',330],['fs-sb sb11',330],['fs-sb sb1',900]],
+        ['fs-h fs-w fs-x fs-res',1500,[234,204]],['fs-h fs-w fs-x fs-res fs-hl',1600],['fs-h fs-w fs-x fs-res fs-hl fs-fold',3000],['fs-sb sb1',1500,[236,214]],['fs-sb sb0',700],['fs-sb sb2',700],['fs-sb sb3',700],['fs-sb sb4',700],['fs-sb sb5',700],['fs-sb sb6',700],['fs-sb sb7',700],['fs-sb sb8',700],['fs-sb sb9',700],['fs-sb sb10',700],['fs-sb sb11',700],['fs-sb sb1',1200]],
     /* Option Dots page only: tap Sand on the card, open the card into its product page (Sand still picked),
        then tap Sage, Rose and Navy there; each tap switches the photo. The page folds back into the card. */
     ods:[['oc0',1200,[214,176]],['oc0',650,'.ods-cd .ods-d1'],['oc1',1300,0,1],['oc1',650,'.ods-cd .ods-ph'],
