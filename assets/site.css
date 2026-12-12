@@ -961,3 +961,9 @@ a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
   transition:box-shadow .2s var(--ease),opacity .7s var(--enter) var(--rd,0s),translate .8s var(--enter) var(--rd,0s),transform .35s var(--enter),--mx .22s var(--ease),--my .22s var(--ease)}
 .ft>.vled{position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none}
 .ft>:not(.vled){position:relative;z-index:1}
+/* text and plan cards on the app pages: LED cells almost hidden at rest; near the cursor they light unevenly, like the field at the top of the home page (owner 2026-12-12) */
+.ft{--vk:.12;--vh:.6;--vr:70px}
+.plan{--vk:.12;--vh:.6;--vr:80px;--td:2deg;--tp:3px;overflow:hidden;
+  transition:transform .35s var(--enter),box-shadow .2s var(--ease),opacity .7s var(--enter) var(--rd,0s),translate .8s var(--enter) var(--rd,0s),--mx .22s var(--ease),--my .22s var(--ease)}
+.plan>.vled{position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none}
+.plan>:not(.vled){position:relative;z-index:1}
