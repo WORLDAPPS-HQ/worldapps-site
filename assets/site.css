@@ -1195,3 +1195,5 @@ body:not(.home) .shot.tilt:has(img[src*="phone"]),body:not(.home) .phone-stage .
 .app-wp .pu .ab .x{color:#fff}
 .app-wp .pg-b{background:#6b3f63;color:#fff}
 .app-wp .pg-c,.app-wp .pgp .ca{background:#fff;color:#2b2b2b}
+/* brand mark (World Apps logo, owner 2026-12-12) */
+.brand-mark{width:30px;height:30px;flex:none;display:block}
