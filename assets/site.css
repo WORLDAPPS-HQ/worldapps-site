@@ -1171,3 +1171,9 @@ footer{margin-top:clamp(16px,3vh,40px)}
 /* Popups previews: the store sits in soft black and white; only the popups keep colour */
 .pu .sf,.pgp .pg-s{filter:grayscale(1) contrast(.88) brightness(1.04)}
 .pu .dimr{background:rgba(28,28,30,.4)}
+/* more air (owner 2026-12-12): The apps -> How they're built, How they're built -> footer, and inside the footer */
+.home #apps{padding-bottom:clamp(64px,9vh,104px)}
+.home .bsw-02{padding-top:clamp(56px,8vh,96px);padding-bottom:clamp(88px,12vh,136px)}
+footer{margin-top:clamp(40px,6vh,72px)}
+.ft-top{padding-block:clamp(64px,10vh,104px) 52px}
+.ft-bot{padding-block:28px clamp(40px,6vh,64px)}
