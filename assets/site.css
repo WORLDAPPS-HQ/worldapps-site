@@ -780,35 +780,129 @@ a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
 /* every image card the same size: no smaller second card (owner 2026-12-11) */
 .pair .media .shot:nth-child(2),.pair .media .phone-stage:nth-child(2){width:100%;justify-self:stretch}
 
-/* Option Dots hero: a fast run through real dot shapes from the app (dot-shapes.json), on the product page dots */
+/* Option Dots hero: a 0.3s run through all 58 pickable dot shapes from the app (dot-shapes.json, Micro sizes left out per D-065), on the product page dots. Sizes follow the app (pill width = 1.8 x height, rounded corner = 25% of height). */
 .ods-shl{position:absolute;left:18px;bottom:22px;z-index:5;display:grid;padding:3px 7px;border-radius:9px;background:rgba(91,147,255,.16);box-shadow:inset 0 0 0 1px rgba(91,147,255,.45);color:#cfe0ff;font:600 7px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:0;transform:translateY(-4px);transition:opacity .2s ease,transform .3s var(--enter)}
 .ods-shl em{grid-area:1/1;font-style:normal;opacity:0}
 .shp .ods-shl{opacity:1;transform:none}
 .shp .ods-pg .ods-rg{opacity:0}
-.shp .ods-pg .ods-ds{gap:6px}
-.shp .ods-pg .ods-ds i{width:15px;height:15px;border-radius:0;box-shadow:none;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:transform .2s var(--enter)}
-.sh0 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 21.5C5 16.6 1.5 12.7 1.5 8.5c0-3.4 2.6-6 5.8-6 2 0 3.7 1.1 4.7 2.7 1-1.6 2.7-2.7 4.7-2.7 3.2 0 5.8 2.6 5.8 6 0 4.2-3.5 8.1-10.5 13Z%22/%3E%3C/svg%3E")}
+.shp .ods-pg .ods-ds{gap:var(--gp,6px);height:13px;align-items:center}
+.shp .ods-pg .ods-ds i{width:var(--w,15px);height:var(--h,15px);border-radius:var(--rr,0);box-shadow:none;-webkit-mask-image:var(--m,none);mask-image:var(--m,none);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.sh0 .ods-pg .ods-ds{--w:16.9px;--h:16.9px;--rr:8.4px;--gp:4.0px}
 .sh0 .ods-shl em:nth-child(1){opacity:1}
-.sh1 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 1.6l3.1 6.8 7.4.8-5.6 5 1.6 7.4L12 17.8 5.5 21.6l1.6-7.4-5.6-5 7.4-.8Z%22/%3E%3C/svg%3E")}
+.sh1 .ods-pg .ods-ds{--w:13.1px;--h:13.1px;--rr:6.6px;--gp:4.0px}
 .sh1 .ods-shl em:nth-child(2){opacity:1}
-.sh2 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M7.15 5.92a4.9 4.9 0 1 1 9.7 0 4.9 4.9 0 1 1 3 9.23A4.9 4.9 0 1 1 12 20.86a4.9 4.9 0 1 1-7.85-5.71 4.9 4.9 0 1 1 3-9.23Z%22/%3E%3C/svg%3E")}
+.sh2 .ods-pg .ods-ds{--w:10.3px;--h:10.3px;--rr:5.2px;--gp:4.7px}
 .sh2 .ods-shl em:nth-child(3){opacity:1}
-.sh3 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M6.5 19.5c-2.8 0-5-2.1-5-4.8 0-2.4 1.8-4.4 4.2-4.7.6-3.4 3.2-5.5 6.5-5.5 3.4 0 6.2 2.5 6.6 5.8 2.3.3 3.7 2.2 3.7 4.5 0 2.6-2.1 4.7-4.7 4.7Z%22/%3E%3C/svg%3E")}
+.sh3 .ods-pg .ods-ds{--w:16.9px;--h:16.9px;--rr:0.0px;--gp:4.0px}
 .sh3 .ods-shl em:nth-child(4){opacity:1}
-.sh4 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.6 1.8a10.5 10.5 0 1 0 7.6 13.8A8.4 8.4 0 0 1 14.6 1.8Z%22/%3E%3C/svg%3E")}
+.sh4 .ods-pg .ods-ds{--w:14.1px;--h:14.1px;--rr:0.0px;--gp:4.0px}
 .sh4 .ods-shl em:nth-child(5){opacity:1}
-.sh5 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M5.9 16.6a6.1 5.2 0 1 1 12.2 0 6.1 5.2 0 1 1-12.2 0ZM2.1 11.4A2.3 2.9-20 1 1 6.5 9.8a2.3 2.9-20 1 1-4.4 1.6Zm4-5.8a2.5 3.1-5 1 1 5-.4 2.5 3.1-5 1 1-5 .4Zm6.8-.4a2.5 3.1 5 1 1 5 .4 2.5 3.1 5 1 1-5-.4Zm4.6 4.6a2.3 2.9 20 1 1 4.4 1.6 2.3 2.9 20 1 1-4.4-1.6Z%22/%3E%3C/svg%3E")}
+.sh5 .ods-pg .ods-ds{--w:10.3px;--h:10.3px;--rr:0.0px;--gp:4.0px}
 .sh5 .ods-shl em:nth-child(6){opacity:1}
-.sh6 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M2.7 4.4a5.6 4.3 40 1 1 8.6 7.2A5.6 4.3 40 1 1 2.7 4.4Zm10 7.2a5.6 4.3-40 1 1 8.6-7.2 5.6 4.3-40 1 1-8.6 7.2ZM4.2 19.4A4.4 3.3-40 1 1 11 13.8a4.4 3.3-40 1 1-6.8 5.6ZM13 13.8a4.4 3.3 40 1 1 6.8 5.6A4.4 3.3 40 1 1 13 13.8ZM12 5.2A7.4 1.5 90 1 1 12 20 7.4 1.5 90 1 1 12 5.2Z%22/%3E%3C/svg%3E")}
+.sh6 .ods-pg .ods-ds{--w:16.9px;--h:16.9px;--rr:4.2px;--gp:4.0px}
 .sh6 .ods-shl em:nth-child(7){opacity:1}
-.sh7 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M2.6 7.6L7.4 12 12 4.2 16.6 12l4.8-4.4L19.6 20.8l-15.2 0ZM1 7A1.6 1.6 0 1 1 4.2 7 1.6 1.6 0 1 1 1 7Zm9.3-3.8a1.7 1.7 0 1 1 3.4 0 1.7 1.7 0 1 1-3.4 0ZM19.8 7A1.6 1.6 0 1 1 23 7a1.6 1.6 0 1 1-3.2 0Z%22/%3E%3C/svg%3E")}
+.sh7 .ods-pg .ods-ds{--w:13.1px;--h:13.1px;--rr:3.3px;--gp:4.0px}
 .sh7 .ods-shl em:nth-child(8){opacity:1}
-.sh8 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M8.2 2.5 2.6 5.1 1 10.2l4.2 1.4V22h13.6V11.6l4.2-1.4-1.6-5.1-5.6-2.6c-.8 1.9-2.2 2.9-3.8 2.9S9 4.4 8.2 2.5Z%22/%3E%3C/svg%3E")}
+.sh8 .ods-pg .ods-ds{--w:10.3px;--h:10.3px;--rr:2.6px;--gp:4.0px}
 .sh8 .ods-shl em:nth-child(9){opacity:1}
-.sh9 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 1.5c.9 5.6 4.9 9.6 10.5 10.5-5.6.9-9.6 4.9-10.5 10.5-.9-5.6-4.9-9.6-10.5-10.5C7.1 11.1 11.1 7.1 12 1.5Z%22/%3E%3C/svg%3E")}
+.sh9 .ods-pg .ods-ds{--w:25.3px;--h:14.1px;--rr:7.0px;--gp:4.0px}
 .sh9 .ods-shl em:nth-child(10){opacity:1}
-.sh10 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M4.8 15.3a7.2 7.2 0 1 1 14.4 0 7.2 7.2 0 1 1-14.4 0ZM5.9 6.9a2.5 5.3-8 1 1 5-.6 2.5 5.3-8 1 1-5 .6Zm7.2-.6a2.5 5.3 8 1 1 5 .6 2.5 5.3 8 1 1-5-.6Z%22/%3E%3C/svg%3E")}
+.sh10 .ods-pg .ods-ds{--w:20.2px;--h:11.2px;--rr:5.6px;--gp:4.0px}
 .sh10 .ods-shl em:nth-child(11){opacity:1}
+.sh11 .ods-pg .ods-ds{--w:15.2px;--h:8.4px;--rr:4.2px;--gp:4.0px}
+.sh11 .ods-shl em:nth-child(12){opacity:1}
+.sh12 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 2.5 22.5 21h-21Z%22/%3E%3C/svg%3E")}
+.sh12 .ods-shl em:nth-child(13){opacity:1}
+.sh13 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 1 23 12 12 23 1 12Z%22/%3E%3C/svg%3E")}
+.sh13 .ods-shl em:nth-child(14){opacity:1}
+.sh14 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 1.7L22.7 9.4L18.6 22L5.4 22L1.3 9.4Z%22/%3E%3C/svg%3E")}
+.sh14 .ods-shl em:nth-child(15){opacity:1}
+.sh15 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 1.5 21.6 7v10L12 22.5 2.4 17V7Z%22/%3E%3C/svg%3E")}
+.sh15 .ods-shl em:nth-child(16){opacity:1}
+.sh16 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M7.6 1.3l8.8 0 6.3 6.3 0 8.8-6.3 6.3-8.8 0L1.3 16.4l0-8.8Z%22/%3E%3C/svg%3E")}
+.sh16 .ods-shl em:nth-child(17){opacity:1}
+.sh17 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M8.5 1.5l7 0 0 7 7 0 0 7-7 0 0 7-7 0 0-7-7 0 0-7 7 0Z%22/%3E%3C/svg%3E")}
+.sh17 .ods-shl em:nth-child(18){opacity:1}
+.sh18 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 22.5 3 19.5V13Q3 5.5 12 1.5q9 4 9 11.5v6.5Z%22/%3E%3C/svg%3E")}
+.sh18 .ods-shl em:nth-child(19){opacity:1}
+.sh19 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 1.5l9 3V11q0 7.5-9 11.5Q3 18.5 3 11V4.5Z%22/%3E%3C/svg%3E")}
+.sh19 .ods-shl em:nth-child(20){opacity:1}
+.sh20 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 .7L14.4 3l3.3-.8.9 3.2 3.2 1L21 9.6 23.3 12 21 14.4l.8 3.3-3.2.9-.9 3.2L14.4 21 12 23.3 9.6 21l-3.2.8-1-3.2-3.2-.9L3 14.4.7 12 3 9.6 2.2 6.3l3.2-.9.9-3.2L9.6 3Z%22/%3E%3C/svg%3E")}
+.sh20 .ods-shl em:nth-child(21){opacity:1}
+.sh21 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 21.5C5 16.6 1.5 12.7 1.5 8.5c0-3.4 2.6-6 5.8-6 2 0 3.7 1.1 4.7 2.7 1-1.6 2.7-2.7 4.7-2.7 3.2 0 5.8 2.6 5.8 6 0 4.2-3.5 8.1-10.5 13Z%22/%3E%3C/svg%3E")}
+.sh21 .ods-shl em:nth-child(22){opacity:1}
+.sh22 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 1.6l3.1 6.8 7.4.8-5.6 5 1.6 7.4L12 17.8 5.5 21.6l1.6-7.4-5.6-5 7.4-.8Z%22/%3E%3C/svg%3E")}
+.sh22 .ods-shl em:nth-child(23){opacity:1}
+.sh23 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 1.5c.9 5.6 4.9 9.6 10.5 10.5-5.6.9-9.6 4.9-10.5 10.5-.9-5.6-4.9-9.6-10.5-10.5C7.1 11.1 11.1 7.1 12 1.5Z%22/%3E%3C/svg%3E")}
+.sh23 .ods-shl em:nth-child(24){opacity:1}
+.sh24 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M1.5 12.6 5 9.1l4.4 4.4L19 3.9l3.5 3.5L9.4 20.5Z%22/%3E%3C/svg%3E")}
+.sh24 .ods-shl em:nth-child(25){opacity:1}
+.sh25 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M16 1.5L13.2 9.6l7.3 0L8.8 22.5l2-8.7-7.3 0 10-12.3Z%22/%3E%3C/svg%3E")}
+.sh25 .ods-shl em:nth-child(26){opacity:1}
+.sh26 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 1.5S4 10.4 4 15.1c0 4.3 3.6 7.4 8 7.4s8-3.1 8-7.4c0-4.7-8-13.6-8-13.6Z%22/%3E%3C/svg%3E")}
+.sh26 .ods-shl em:nth-child(27){opacity:1}
+.sh27 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M3.5 19.7a4.4 3.3-20 1 1 8.2-3 4.4 3.3-20 1 1-8.2 3ZM10.2 2.5l2 0 0 15.5-2 0Zm2 0Q14 7 19.5 8.5q.5 3-1.7 5 .4-3-5.6-4.7Z%22/%3E%3C/svg%3E")}
+.sh27 .ods-shl em:nth-child(28){opacity:1}
+.sh28 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M6.7 12a5.3 5.3 0 1 1 10.6 0A5.3 5.3 0 1 1 6.7 12Zm12.6-1.1l3.3 0 0 2.3-3.3 0ZM18 16.3l2.3 2.4-1.6 1.6L16.3 18Zm-4.8 3l0 3.3-2.3 0 0-3.3ZM7.7 18L5.3 20.3 3.7 18.7 6 16.3Zm-3-4.8l-3.3 0 0-2.3 3.3 0ZM6 7.7L3.7 5.3 5.3 3.7 7.7 6Zm4.8-3l0-3.3 2.4 0 0 3.3ZM16.3 6l2.4-2.3 1.6 1.6L18 7.7Z%22/%3E%3C/svg%3E")}
+.sh28 .ods-shl em:nth-child(29){opacity:1}
+.sh29 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M14.6 1.8a10.5 10.5 0 1 0 7.6 13.8A8.4 8.4 0 0 1 14.6 1.8Z%22/%3E%3C/svg%3E")}
+.sh29 .ods-shl em:nth-child(30){opacity:1}
+.sh30 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M6.5 19.5c-2.8 0-5-2.1-5-4.8 0-2.4 1.8-4.4 4.2-4.7.6-3.4 3.2-5.5 6.5-5.5 3.4 0 6.2 2.5 6.6 5.8 2.3.3 3.7 2.2 3.7 4.5 0 2.6-2.1 4.7-4.7 4.7Z%22/%3E%3C/svg%3E")}
+.sh30 .ods-shl em:nth-child(31){opacity:1}
+.sh31 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M1.5 17.25a10.5 10.5 0 0 1 21 0l-2.4 0a8.1 8.1 0 0 0-16.2 0Zm3.5 0a7 7 0 0 1 14 0l-2.4 0a4.6 4.6 0 0 0-9.2 0Zm3.5 0a3.5 3.5 0 0 1 7 0l-2.4 0a1.1 1.1 0 0 0-2.2 0Z%22/%3E%3C/svg%3E")}
+.sh31 .ods-shl em:nth-child(32){opacity:1}
+.sh32 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M10.5 22.5l0-21 3 0 0 21ZM2.16 15.95L20.34 5.45l1.5 2.6L3.66 18.55Zm1.5-10.5l18.18 10.5-1.5 2.6L2.16 8.05ZM10 2.4a2 2 0 1 1 4 0 2 2 0 1 1-4 0Zm8.31 4.8a2 2 0 1 1 4 0 2 2 0 1 1-4 0Zm0 9.6a2 2 0 1 1 4 0 2 2 0 1 1-4 0ZM10 21.6a2 2 0 1 1 4 0 2 2 0 1 1-4 0ZM1.69 16.8a2 2 0 1 1 4 0 2 2 0 1 1-4 0Zm0-9.6a2 2 0 1 1 4 0 2 2 0 1 1-4 0Z%22/%3E%3C/svg%3E")}
+.sh32 .ods-shl em:nth-child(33){opacity:1}
+.sh33 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M21.8 2.2C11 2.4 4.2 8 4.2 15.3c0 1.7.4 3.2 1.1 4.5L2.4 22.7l1 1 2.9-2.9c1.3.8 2.9 1.2 4.5 1.2 7.4 0 10.8-7.6 11-19.8Z%22/%3E%3C/svg%3E")}
+.sh33 .ods-shl em:nth-child(34){opacity:1}
+.sh34 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M10.8 22.5l0-12 2.4 0 0 12Zm1.6-10.3q-6.61-.26-9.9-6 6.61.26 9.9 6Zm-.8-1.4q2.76-6.66 9.9-7.6-2.76 6.66-9.9 7.6Z%22/%3E%3C/svg%3E")}
+.sh34 .ods-shl em:nth-child(35){opacity:1}
+.sh35 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 12.5L7.6 6.9A2.8 2.8 0 1 1 12 3.5A2.8 2.8 0 1 1 16.4 6.9ZM11.5 12L17.1 7.6A2.8 2.8 0 1 1 20.5 12A2.8 2.8 0 1 1 17.1 16.4ZM12 11.5L16.4 17.1A2.8 2.8 0 1 1 12 20.5A2.8 2.8 0 1 1 7.6 17.1ZM12.5 12L6.9 16.4A2.8 2.8 0 1 1 3.5 12A2.8 2.8 0 1 1 6.9 7.6ZM12.6 12.9 21.7 21l-1.4 1.2-8.6-7.6Z%22/%3E%3C/svg%3E")}
+.sh35 .ods-shl em:nth-child(36){opacity:1}
+.sh36 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M7.15 5.92a4.9 4.9 0 1 1 9.7 0 4.9 4.9 0 1 1 3 9.23A4.9 4.9 0 1 1 12 20.86a4.9 4.9 0 1 1-7.85-5.71 4.9 4.9 0 1 1 3-9.23Z%22/%3E%3C/svg%3E")}
+.sh36 .ods-shl em:nth-child(37){opacity:1}
+.sh37 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M4.5 3.5L8.5 7 12 1.5 15.5 7l4-3.5v7Q19.5 17 12 17q-7.5 0-7.5-6.5ZM11.2 16l1.6 0 0 6.5-1.6 0Zm-6.9.3a4 1.8 35 1 1 6.6 4.6 4 1.8 35 1 1-6.6-4.6Zm8.8 4.6a4 1.8-35 1 1 6.6-4.6 4 1.8-35 1 1-6.6 4.6Z%22/%3E%3C/svg%3E")}
+.sh37 .ods-shl em:nth-child(38){opacity:1}
+.sh38 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 1.5l5.2 6.1L15 7.6l4.7 5.5-2.5 0 4.3 5.5-7.9 0 0 3.9-3.2 0 0-3.9-7.9 0 4.3-5.5-2.5 0L9 7.6l-2.2 0Z%22/%3E%3C/svg%3E")}
+.sh38 .ods-shl em:nth-child(39){opacity:1}
+.sh39 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M1.5 12.5a10.5 10 0 0 1 21 0Q22.5 14 21 14H3q-1.5 0-1.5-1.5Zm7 1h7v6q0 3-3 3h-1q-3 0-3-3Z%22/%3E%3C/svg%3E")}
+.sh39 .ods-shl em:nth-child(40){opacity:1}
+.sh40 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 8c2.5-2 9-2 9 5 0 5.5-4 10-6.5 9.5-1.2-.2-1.8-.7-2.5-.7-.7 0-1.3.5-2.5.7C7 23 3 18.5 3 13c0-7 6.5-7 9-5Zm-.8-5.5l1.4 0 .2 5.7-1.6 0Zm1.9 2.9a3.3 1.7-30 1 1 5.8-3.2 3.3 1.7-30 1 1-5.8 3.2Z%22/%3E%3C/svg%3E")}
+.sh40 .ods-shl em:nth-child(41){opacity:1}
+.sh41 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M1.9 17.3a4.9 4.9 0 1 1 9.8 0 4.9 4.9 0 1 1-9.8 0Zm10.4.5a4.9 4.9 0 1 1 9.8 0 4.9 4.9 0 1 1-9.8 0ZM6.8 12.7l6-10.4 1.2.6L8 13.3Zm9.1 1L12.7 2.8l1.4-.4 3.2 10.9Zm-2-10.6a3.4 1.7 15 1 1 6.6 1.8 3.4 1.7 15 1 1-6.6-1.8Z%22/%3E%3C/svg%3E")}
+.sh41 .ods-shl em:nth-child(42){opacity:1}
+.sh42 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M5.9 16.6a6.1 5.2 0 1 1 12.2 0 6.1 5.2 0 1 1-12.2 0ZM2.1 11.4A2.3 2.9-20 1 1 6.5 9.8a2.3 2.9-20 1 1-4.4 1.6Zm4-5.8a2.5 3.1-5 1 1 5-.4 2.5 3.1-5 1 1-5 .4Zm6.8-.4a2.5 3.1 5 1 1 5 .4 2.5 3.1 5 1 1-5-.4Zm4.6 4.6a2.3 2.9 20 1 1 4.4 1.6 2.3 2.9 20 1 1-4.4-1.6Z%22/%3E%3C/svg%3E")}
+.sh42 .ods-shl em:nth-child(43){opacity:1}
+.sh43 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M3.6 13.6a8.4 8.4 0 1 1 16.8 0 8.4 8.4 0 1 1-16.8 0Zm-2.1-8a3.7 3.7 0 1 1 7.4 0 3.7 3.7 0 1 1-7.4 0Zm13.6 0a3.7 3.7 0 1 1 7.4 0 3.7 3.7 0 1 1-7.4 0Z M7.65 12.7a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0Z M13.85 12.7a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0Z M10.8 16a1.2 0.85 0 1 0 2.4 0a1.2 0.85 0 1 0 -2.4 0Z%22/%3E%3C/svg%3E")}
+.sh43 .ods-shl em:nth-child(44){opacity:1}
+.sh44 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M4.8 15.3a7.2 7.2 0 1 1 14.4 0 7.2 7.2 0 1 1-14.4 0ZM5.9 6.9a2.5 5.3-8 1 1 5-.6 2.5 5.3-8 1 1-5 .6Zm7.2-.6a2.5 5.3 8 1 1 5 .6 2.5 5.3 8 1 1-5-.6Z M8.2 14.6a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z M13.6 14.6a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z M11.1 17.4a0.9 0.65 0 1 0 1.8 0a0.9 0.65 0 1 0 -1.8 0Z%22/%3E%3C/svg%3E")}
+.sh44 .ods-shl em:nth-child(45){opacity:1}
+.sh45 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M3.4 14.6a8.6 7.6 0 1 1 17.2 0 8.6 7.6 0 1 1-17.2 0ZM4.2 11.4 4.6 3.6 5.5 2.7 11 7.6ZM19.8 11.4 13 7.6 18.5 2.7 19.4 3.6Z M7.7 14a1 1.4 0 1 0 2 0a1 1.4 0 1 0 -2 0Z M14.3 14a1 1.4 0 1 0 2 0a1 1.4 0 1 0 -2 0Z M11.1 17a0.9 0.65 0 1 0 1.8 0a0.9 0.65 0 1 0 -1.8 0Z%22/%3E%3C/svg%3E")}
+.sh45 .ods-shl em:nth-child(46){opacity:1}
+.sh46 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M1.5 12a8.3 6.3 0 1 1 16.6 0A8.3 6.3 0 1 1 1.5 12Zm14 0l7-6.5 0 13Z%22/%3E%3C/svg%3E")}
+.sh46 .ods-shl em:nth-child(47){opacity:1}
+.sh47 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M2.7 4.4a5.6 4.3 40 1 1 8.6 7.2A5.6 4.3 40 1 1 2.7 4.4Zm10 7.2a5.6 4.3-40 1 1 8.6-7.2 5.6 4.3-40 1 1-8.6 7.2ZM4.2 19.4A4.4 3.3-40 1 1 11 13.8a4.4 3.3-40 1 1-6.8 5.6ZM13 13.8a4.4 3.3 40 1 1 6.8 5.6A4.4 3.3 40 1 1 13 13.8ZM12 5.2A7.4 1.5 90 1 1 12 20 7.4 1.5 90 1 1 12 5.2Z%22/%3E%3C/svg%3E")}
+.sh47 .ods-shl em:nth-child(48){opacity:1}
+.sh48 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M8.2 2.5 2.6 5.1 1 10.2l4.2 1.4V22h13.6V11.6l4.2-1.4-1.6-5.1-5.6-2.6c-.8 1.9-2.2 2.9-3.8 2.9S9 4.4 8.2 2.5Z%22/%3E%3C/svg%3E")}
+.sh48 .ods-shl em:nth-child(49){opacity:1}
+.sh49 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M5.2 2h13.6l1.7 20h-6.1L12 9.6 9.6 22H3.5Z%22/%3E%3C/svg%3E")}
+.sh49 .ods-shl em:nth-child(50){opacity:1}
+.sh50 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M10.5 14.5L3.4 19.7q-1.9 1.3-1.9-1l0-13.4q0-2.3 1.9-1l7.1 5.2Zm3-5l7.1-5.2q1.9-1.3 1.9 1l0 13.4q0 2.3-1.9 1l-7.1-5.2Zm-4-.3q0-1.4 1.4-1.4l2.2 0q1.4 0 1.4 1.4l0 5.6q0 1.4-1.4 1.4l-2.2 0q-1.4 0-1.4-1.4Z%22/%3E%3C/svg%3E")}
+.sh50 .ods-shl em:nth-child(51){opacity:1}
+.sh51 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M9.3 12l3.3 1.4L9.8 22.5 7.9 20.2l-2.6 1Zm9.4 9.2l-2.6-1-1.9 2.3-2.8-9.1L14.7 12ZM12 1l1.68 1.32 2.12-.3L16.6 4l1.98.8-.3 2.12L19.6 8.6l-1.32 1.68.3 2.12-1.98.8-.8 1.98-2.12-.3L12 16.2l-1.68-1.32-2.12.3L7.4 13.2l-1.98-.8.3-2.12L4.4 8.6 5.72 6.92 5.42 4.8 7.4 4l.8-1.98 2.12.3Z%22/%3E%3C/svg%3E")}
+.sh51 .ods-shl em:nth-child(52){opacity:1}
+.sh52 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M2.6 7.6L7.4 12 12 4.2 16.6 12l4.8-4.4L19.6 20.8l-15.2 0ZM1 7A1.6 1.6 0 1 1 4.2 7 1.6 1.6 0 1 1 1 7Zm9.3-3.8a1.7 1.7 0 1 1 3.4 0 1.7 1.7 0 1 1-3.4 0ZM19.8 7A1.6 1.6 0 1 1 23 7a1.6 1.6 0 1 1-3.2 0Z%22/%3E%3C/svg%3E")}
+.sh52 .ods-shl em:nth-child(53){opacity:1}
+.sh53 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M4.1 14.6a7.9 7.9 0 1 1 15.8 0 7.9 7.9 0 1 1-15.8 0Zm2.6 0a5.3 5.3 0 1 0 10.6 0 5.3 5.3 0 1 0-10.6 0ZM12 1.5l4.2 3.4L12 8.6 7.8 4.9Z%22/%3E%3C/svg%3E")}
+.sh53 .ods-shl em:nth-child(54){opacity:1}
+.sh54 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M2 7.5l20 0L22 11 2 11ZM3 12l18 0 0 10.5-18 0ZM5.5 3.5a3.6 2.1 25 1 1 6.6 3 3.6 2.1 25 1 1-6.6-3Zm6.4 3a3.6 2.1-25 1 1 6.6-3 3.6 2.1-25 1 1-6.6 3Z%22/%3E%3C/svg%3E")}
+.sh54 .ods-shl em:nth-child(55){opacity:1}
+.sh55 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 1.5c5.5 0 8 4 8 8 0 5-4.5 8.5-8 8.5-3.5 0-8-3.5-8-8.5 0-4 2.5-8 8-8ZM10.5 19.4l1.5-2 1.5 2Zm.9-.2h1.2q-1 1.6.4 3.4H11.8q-1.4-1.8-.4-3.4Z%22/%3E%3C/svg%3E")}
+.sh55 .ods-shl em:nth-child(56){opacity:1}
+.sh56 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 2.5q6.5 0 6.5 8V15l3 3.5H2.5l3-3.5V10.5q0-8 6.5-8ZM9.7 20.2a2.3 2.3 0 1 1 4.6 0 2.3 2.3 0 1 1-4.6 0Zm.8-17.6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 1 1-3 0Z%22/%3E%3C/svg%3E")}
+.sh56 .ods-shl em:nth-child(57){opacity:1}
+.sh57 .ods-pg .ods-ds{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 1.5L22.5 11l-3 0 0 11.5-15 0L4.5 11l-3 0Z%22/%3E%3C/svg%3E")}
+.sh57 .ods-shl em:nth-child(58){opacity:1}
 
 /* Size Charts hero: the app's 12 size-button shapes in a fast run on a product page (shape names from the Size Buttons tab) */
 .fsb{position:absolute;inset:0;z-index:6;display:grid;grid-template-columns:44% 1fr;gap:12px;padding:16px 14px;background:#0d0d0f;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .5s var(--enter);pointer-events:none}
