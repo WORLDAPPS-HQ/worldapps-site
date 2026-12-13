@@ -1,0 +1,14 @@
+# World Apps
+
+> World Apps makes small Shopify apps for online stores: World Size Charts, World Option Dots and World Popups. The apps are made by Family Parks LLC. Each app has a Free plan; paid plans are priced in US dollars.
+
+## Apps
+
+- [World Size Charts](https://worldapps.app/size-charts/): Size charts for Shopify product pages. Find My Size lets shoppers enter height, weight and sex, and the chart highlights their size. Also size buttons on the product page, 11 country size systems, 21 languages, 30 sample charts and automatic chart assignment. Plans: Free, Basic $4.99/month, Pro $6.99/month. Listed on the Shopify App Store: https://apps.shopify.com/world-size-charts
+- [World Option Dots](https://worldapps.app/option-dots/): Shows each product's colors and patterns as small dots (swatches) on Shopify product cards and the product page. Tapping a dot shows that color's photo. 58 dot shapes and pattern dots such as stripes, checks and camo. Plans: Free, Basic $4.99/month, Pro $6.99/month.
+- [World Popups](https://worldapps.app/popups/): Popups, announcement bars, corner boxes and popup groups styled to match a Shopify store, for sales, events, new arrivals, email signup and discounts. Targeting by page, device, visitor, market and schedule; 21 languages. Plans: Free, Basic $4.99/month, Pro $9.99/month.
+
+## Help
+
+- [Support](https://worldapps.app/support/): Help for each app. Contact: hello@worldapps.app
+- [Privacy](https://worldapps.app/privacy/): How this website and the apps handle data.
