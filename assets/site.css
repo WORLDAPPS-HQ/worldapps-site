@@ -305,6 +305,8 @@ h3{font-size:1.25rem;line-height:1.2;font-weight:650;letter-spacing:-.015em}
 .feature.pair{align-items:start}
 .pair .media{display:grid;gap:clamp(20px,3vw,32px)}
 .pair .media .shot:nth-child(2){width:88%;justify-self:end}
+/* two stacked shots outside a pair get the same space as a pair (owner 2026-12-15) */
+.feature:not(.pair) .media>.shot+.shot{margin-top:clamp(20px,3vw,32px)}
 .shot{--a2:var(--a);position:relative;margin:0;border-radius:16px;overflow:hidden;background:#111113;
   box-shadow:0 0 0 1px rgba(255,255,255,.12),0 1px 0 rgba(255,255,255,.06) inset,0 40px 90px -40px #000,0 24px 70px -48px rgba(var(--a),.6);
   --td:1.2deg;--tp:3px;
