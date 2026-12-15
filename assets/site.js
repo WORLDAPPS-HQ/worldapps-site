@@ -61,7 +61,7 @@
       }
     };
     var draw=function(t){
-      var a=img.data,s=t*.001,gs=[],g,q,y,X,i,o,r,gr,b,e,dx,dy,L,f,k,mv=!RM.matches,rr,col;
+      var a=img.data,s=t*.001,gs=[],g,q,y,X,i,o,r,gr,b,e,dx,dy,L,f,k,rr,col;
       for(g=0;g<3;g++){q=G[g];rr=q[2]*R*(1+.25*hv[g]);
         gs.push([(q[0]+Math.sin(s*.11+g*2.1)*.035)*cols,(q[1]+Math.cos(s*.09+g*1.3)*.05)*rows,2/(rr*rr),q[3],q[4]*(1+.7*hv[g])])}
       for(y=0;y<rows;y++){
@@ -84,7 +84,7 @@
           a[o]=Math.max(a[o],18+col[0]*L);a[o+1]=Math.max(a[o+1],18+col[1]*L);a[o+2]=Math.max(a[o+2],20+col[2]*L);
         }
       }
-      if(mv&&px>-50){ /* cursor glow: cells near the pointer light in the nearest bloom's colour */
+      if(px>-50){ /* cursor glow: cells near the pointer light in the nearest bloom's colour */
         var gw=R*.055,k2=1/(gw*gw),rad=gw*2.2,y0=Math.max(0,py-rad|0),y1=Math.min(rows,py+rad+1|0),x0=Math.max(0,px-rad|0),x1=Math.min(cols,px+rad+1|0);
         for(y=y0;y<y1;y++){f=.3+.7*Math.sqrt(fade(y/rows));
           for(X=x0;X<x1;X++){dx=X-px;dy=y-py;e=Math.exp(-(dx*dx+dy*dy)*k2);if(e<.03)continue;
@@ -106,19 +106,25 @@
       if(t-last<step)return;
       var dt=last?Math.min(t-last,100):step,ez=1-Math.exp(-dt/130);last=t;
       for(var g=0;g<3;g++)hv[g]+=(ht[g]-hv[g])*ez;
+      var pd=0;
       if(tx>-50){
         px=px<-50?tx:px+(tx-px)*ez;py=py<-50?ty:py+(ty-py)*ez;
         var wt=[0,0,0],sw=0,j; /* blend toward the nearest (and strongest) bloom's colour */
         for(g=0;g<3;g++){var gx=G[g][0]*cols;wt[g]=Math.exp(-Math.pow((px-gx)/(cols*.12),2))*G[g][4];sw+=wt[g]}
-        for(j=0;j<3;j++){var tc=0;for(g=0;g<3;g++)tc+=G[g][3][j]*wt[g]/(sw||1);pc[j]+=(tc-pc[j])*ez}
+        for(j=0;j<3;j++){var tc=0;for(g=0;g<3;g++)tc+=G[g][3][j]*wt[g]/(sw||1);pc[j]+=(tc-pc[j])*ez;pd=Math.max(pd,Math.abs(tc-pc[j]))}
       }else px=py=-99;
-      draw(t);
+      if(!RM.matches){draw(t);return}
+      /* reduced motion: the field stays on its still frame; only the cursor glow moves, with the same easing,
+         and the loop stops once the glow has caught up with the pointer (owner 2026-12-15) */
+      draw(5200);
+      if(px<-50||(Math.abs(tx-px)+Math.abs(ty-py)<.05&&pd<1)){cancelAnimationFrame(raf);raf=0}
     };
+    var kick=function(){if(RM.matches&&seen&&!d.hidden&&!raf)raf=requestAnimationFrame(frame)};
     var sync=function(){
-      var run=!RM.matches&&seen&&!d.hidden;
-      if(run&&!raf)raf=requestAnimationFrame(frame);
-      if(!run&&raf){cancelAnimationFrame(raf);raf=0}
-      if(RM.matches){hv=ht.slice();draw(5200)}
+      var vis=seen&&!d.hidden;
+      if(vis&&!RM.matches&&!raf)raf=requestAnimationFrame(frame);
+      if(!vis&&raf){cancelAnimationFrame(raf);raf=0}
+      if(RM.matches){hv=ht.slice();if(!raf)draw(5200)} /* a running glow loop (kick) ends by itself */
     };
     each('[data-led]',function(el){var i=+el.dataset.led;
       var on=function(){ht[i]=1;if(RM.matches)sync()},off=function(){ht[i]=0;if(RM.matches)sync()};
@@ -132,8 +138,8 @@
     addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(re,150)});
     addEventListener('load',re);
     if(fine.matches){
-      addEventListener('pointermove',function(e){var b=box.getBoundingClientRect();tx=(e.clientX-b.left)/cell;ty=(e.clientY-b.top)/cell},{passive:true});
-      de.addEventListener('pointerleave',function(){tx=ty=-99});
+      addEventListener('pointermove',function(e){var b=box.getBoundingClientRect();tx=(e.clientX-b.left)/cell;ty=(e.clientY-b.top)/cell;kick()},{passive:true});
+      de.addEventListener('pointerleave',function(){tx=ty=-99;kick()});
     }
   }
 
