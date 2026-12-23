@@ -360,7 +360,7 @@ h3{font-size:1.25rem;line-height:1.2;font-weight:650;letter-spacing:-.015em}
 .page .lead{max-width:40ch}
 .prose h2{margin:56px 0 14px;font-size:1.375rem;font-weight:650;letter-spacing:-.02em}
 .prose>p{color:var(--soft);margin-bottom:14px;text-wrap:pretty}
-.prose p a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule2);text-underline-offset:3px;transition:text-decoration-color .15s}
+.prose p a,.fine a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule2);text-underline-offset:3px;transition:text-decoration-color .15s}
 .prose p a:hover{text-decoration-color:currentColor}
 .contact{--a:var(--b);position:relative;isolation:isolate;margin-top:40px;padding:28px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule);
   transition:opacity .7s var(--enter) var(--rd,0s),translate .8s var(--enter) var(--rd,0s),--mx .22s var(--ease),--my .22s var(--ease)}
@@ -647,7 +647,7 @@ a.pf-i.live small{color:rgb(var(--a))}
 a.pf-i.live:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(var(--a),.7),0 14px 40px -18px rgba(var(--a),.6)}
 a.pf-i.live:active{transform:translateY(0) scale(.98)}
 a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
-@media (max-width:900px){.pf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){.pf{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.pf{grid-template-columns:repeat(2,minmax(0,1fr))}.pf li:first-child{grid-column:span 2}}
 @media (prefers-reduced-motion:reduce){.pf-i{transition:none}a.pf-i.live:hover{transform:none}}
 .pf-i svg.wm-woo{width:46px;height:46px;margin-block:-10px}
