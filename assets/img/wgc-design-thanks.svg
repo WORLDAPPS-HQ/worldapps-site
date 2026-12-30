@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="630" viewBox="0 0 1000 630">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1000" y2="630" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#093F45"/><stop offset="1" stop-color="#11625F"/></linearGradient>
+<radialGradient id="glow" cx="880" cy="110" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5CC2B2" stop-opacity=".32"/><stop offset="1" stop-color="#5CC2B2" stop-opacity="0"/></radialGradient>
+<linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD3BE"/><stop offset="1" stop-color="#FF8F78"/></linearGradient>
+<radialGradient id="ct" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFF0C2"/><stop offset="1" stop-color="#F7BE55"/></radialGradient>
+<linearGradient id="pt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE2D2"/><stop offset="1" stop-color="#FFA88F"/></linearGradient>
+</defs>
+<rect width="1000" height="630" fill="url(#bg)"/>
+<rect width="1000" height="630" fill="url(#glow)"/>
+<path d="M860 300C850 420 820 520 790 640" fill="none" stroke="#7CCBA8" stroke-width="10" stroke-linecap="round"/>
+<path d="M828 500C770 470 730 490 712 520C760 540 805 530 828 500Z" fill="#7CCBA8"/>
+<path d="M842 430C890 390 940 395 965 420C930 455 880 460 842 430Z" fill="#5FB592"/>
+<g fill="url(#pt)">
+<ellipse cx="860" cy="185" rx="58" ry="100"/>
+<ellipse cx="860" cy="185" rx="58" ry="100" transform="rotate(60 860 280)" fill="url(#pt2)"/>
+<ellipse cx="860" cy="185" rx="58" ry="100" transform="rotate(120 860 280)"/>
+<ellipse cx="860" cy="185" rx="58" ry="100" transform="rotate(180 860 280)" fill="url(#pt2)"/>
+<ellipse cx="860" cy="185" rx="58" ry="100" transform="rotate(240 860 280)"/>
+<ellipse cx="860" cy="185" rx="58" ry="100" transform="rotate(300 860 280)" fill="url(#pt2)"/>
+</g>
+<circle cx="860" cy="280" r="42" fill="url(#ct)"/>
+</svg>

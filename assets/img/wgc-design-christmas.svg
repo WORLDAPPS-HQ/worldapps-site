@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="630" viewBox="0 0 1000 630">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1000" y2="630" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0B3529"/><stop offset="1" stop-color="#145842"/></linearGradient>
+<radialGradient id="glow" cx="860" cy="110" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5FC296" stop-opacity=".32"/><stop offset="1" stop-color="#5FC296" stop-opacity="0"/></radialGradient>
+<linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B6EBCB"/><stop offset="1" stop-color="#7FD1A3"/></linearGradient>
+<linearGradient id="t2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ADBAE"/><stop offset="1" stop-color="#4DB383"/></linearGradient>
+<linearGradient id="t3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5CC48F"/><stop offset="1" stop-color="#2E9467"/></linearGradient>
+<radialGradient id="gr"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1000" height="630" fill="url(#bg)"/>
+<rect width="1000" height="630" fill="url(#glow)"/>
+<ellipse cx="850" cy="556" rx="240" ry="34" fill="url(#gr)"/>
+<g>
+<rect x="830" y="470" width="40" height="70" rx="8" fill="#C79063"/>
+<g stroke-linejoin="round" stroke-width="22">
+<path d="M850 300 L970 478 L730 478 Z" fill="url(#t3)" stroke="#2E9467"/>
+<path d="M850 205 L950 360 L750 360 Z" fill="url(#t2)" stroke="#4DB383"/>
+<path d="M850 120 L920 250 L780 250 Z" fill="url(#t1)" stroke="#7FD1A3"/>
+</g>
+<path d="M850 62 L857 86 L881 93 L857 100 L850 124 L843 100 L819 93 L843 86 Z" fill="#FFD57E"/>
+<g>
+<circle cx="815" cy="318" r="9" fill="#FF6F61"/>
+<circle cx="895" cy="420" r="10" fill="#FFD57E"/>
+<circle cx="790" cy="446" r="9" fill="#FF6F61"/>
+<circle cx="880" cy="226" r="8" fill="#FFD57E"/>
+<circle cx="940" cy="452" r="8" fill="#FF6F61"/>
+</g>
+</g>
+<g fill="#FFFFFF">
+<circle cx="720" cy="80" r="4" opacity=".7"/><circle cx="960" cy="140" r="5" opacity=".75"/><circle cx="700" cy="230" r="3" opacity=".55"/><circle cx="975" cy="300" r="3.5" opacity=".6"/><circle cx="740" cy="160" r="2.5" opacity=".5"/><circle cx="935" cy="60" r="3" opacity=".6"/><circle cx="690" cy="380" r="3.5" opacity=".5"/><circle cx="985" cy="230" r="2.5" opacity=".5"/>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="630" viewBox="0 0 1000 630">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1000" y2="630" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#161D38"/><stop offset="1" stop-color="#28356A"/></linearGradient>
+<radialGradient id="glow" cx="880" cy="110" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7C8CF0" stop-opacity=".42"/><stop offset="1" stop-color="#7C8CF0" stop-opacity="0"/></radialGradient>
+<linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA3FF" stop-opacity=".55"/><stop offset="1" stop-color="#5A6CD8" stop-opacity=".2"/></linearGradient>
+<linearGradient id="p2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C3B3FF" stop-opacity=".6"/><stop offset="1" stop-color="#7F6BE0" stop-opacity=".22"/></linearGradient>
+<linearGradient id="p3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".5"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".08"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="24"/></filter>
+</defs>
+<rect width="1000" height="630" fill="url(#bg)"/>
+<rect width="1000" height="630" fill="url(#glow)"/>
+<g transform="translate(20 0) rotate(-14 900 420)">
+<rect x="830" y="300" width="300" height="400" rx="40" fill="#050816" opacity=".45" filter="url(#sh)"/>
+<rect x="720" y="210" width="300" height="400" rx="40" fill="url(#p1)" stroke="#B8C4FF" stroke-opacity=".35" stroke-width="1.5"/>
+<rect x="765" y="240" width="300" height="400" rx="40" fill="url(#p2)" stroke="#E2DAFF" stroke-opacity=".4" stroke-width="1.5"/>
+<rect x="810" y="270" width="300" height="400" rx="40" fill="url(#p3)" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.5"/>
+</g>
+</svg>

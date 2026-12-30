@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="630" viewBox="0 0 1000 630">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1000" y2="630" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8E1A47"/><stop offset="1" stop-color="#C2345C"/></linearGradient>
+<radialGradient id="glow" cx="880" cy="110" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF8A7A" stop-opacity=".4"/><stop offset="1" stop-color="#FF8A7A" stop-opacity="0"/></radialGradient>
+<radialGradient id="ba" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFE3A3"/><stop offset="1" stop-color="#F7B547"/></radialGradient>
+<radialGradient id="bb" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFD0DC"/><stop offset="1" stop-color="#F58AA8"/></radialGradient>
+<radialGradient id="bc" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFC6AE"/><stop offset="1" stop-color="#FF7F5E"/></radialGradient>
+</defs>
+<rect width="1000" height="630" fill="url(#bg)"/>
+<rect width="1000" height="630" fill="url(#glow)"/>
+<g fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2" stroke-linecap="round">
+<path d="M770 368C760 430 800 480 842 560"/>
+<path d="M880 312C890 400 860 470 842 560"/>
+<path d="M918 432C912 480 880 510 842 560"/>
+</g>
+<g>
+<ellipse cx="770" cy="262" rx="82" ry="100" fill="url(#bb)"/>
+<path d="M762 366h16l-8-12z" fill="#F58AA8"/>
+<ellipse cx="880" cy="200" rx="86" ry="104" fill="url(#ba)"/>
+<path d="M872 316h16l-8-12z" fill="#F7B547"/>
+<ellipse cx="918" cy="334" rx="76" ry="92" fill="url(#bc)"/>
+<path d="M910 438h16l-8-12z" fill="#FF7F5E"/>
+<g fill="#FFFFFF" opacity=".45"><ellipse cx="742" cy="222" rx="16" ry="26" transform="rotate(20 742 222)"/><ellipse cx="851" cy="158" rx="17" ry="27" transform="rotate(20 851 158)"/><ellipse cx="892" cy="298" rx="14" ry="23" transform="rotate(20 892 298)"/></g>
+</g>
+<g opacity=".8">
+<rect x="700" y="96" width="14" height="6" rx="3" fill="#FFCF70" transform="rotate(-30 707 99)"/>
+<circle cx="975" cy="150" r="5" fill="#FFD0DC"/>
+<rect x="960" y="520" width="14" height="6" rx="3" fill="#FFC6AE" transform="rotate(40 967 523)"/>
+<circle cx="700" cy="500" r="4" fill="#FFE3A3"/>
+<circle cx="990" cy="60" r="3.5" fill="#FFE3A3"/>
+</g>
+</svg>

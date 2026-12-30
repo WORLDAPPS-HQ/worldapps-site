@@ -5,32 +5,33 @@
   var d=document,de=d.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover: hover) and (pointer: fine)'),
       IO='IntersectionObserver'in window,each=function(s,f,r){[].forEach.call((r||d).querySelectorAll(s),f)};
   function onRM(f){RM.addEventListener?RM.addEventListener('change',f):RM.addListener(f)}
-  var COL=[[80,208,138],[91,147,255],[242,98,158]];
+  var COL=[[80,208,138],[91,147,255],[242,98,158],[255,149,72]];
 
   /* ---------- LED field ----------
-     .matrix[data-field]: "home" = three blooms over the three lineup cards with their icons;
-     "0" | "1" | "2" = one app (Size Charts, Option Dots, Popups): its bloom and icon at [data-glyph], the others a faint trace;
+     .matrix[data-field]: "home" = one bloom over each of the four lineup cards with its icon;
+     "0" | "1" | "2" | "3" = one app (Size Charts, Option Dots, Popups, Gift Cards): its bloom and icon at [data-glyph], the others a faint trace;
      "soft" = all three faint, no icons. */
   var box=d.querySelector('.matrix'),c=box&&box.querySelector('canvas'),x=c&&c.getContext&&c.getContext('2d',{alpha:false});
   if(x){
-    var mode=box.dataset.field||'home',app=/^[012]$/.test(mode)?+mode:-1,soft=mode==='soft',
+    var mode=box.dataset.field||'home',app=/^[0-3]$/.test(mode)?+mode:-1,soft=mode==='soft',
         cards=d.querySelectorAll('.card[data-led]'),slot=d.querySelector('[data-glyph]');
-    if(mode==='home'&&cards.length<3)mode='soft',soft=true;
+    if(mode==='home'&&cards.length<4)mode='soft',soft=true;
     if(app>=0&&!slot)app=-1,soft=true;
     /* [x, y, radius, colour, strength] per colour */
-    var G=[[.18,.2,.2,COL[0],1],[.5,.14,.2,COL[1],1],[.82,.24,.19,COL[2],.95]];
+    var G=[[.18,.2,.2,COL[0],1],[.5,.14,.2,COL[1],1],[.82,.24,.19,COL[2],.95],[.86,.2,.17,COL[3],0]];
     if(soft)G.forEach(function(q){q[4]*=.42;q[2]*=1.15});
     var D=['.###.','#####','#####','#####','.###.'],dots=[],r,k;
     for(r=0;r<11;r++)dots.push('.................');
     var put=function(gx,gy){for(var i=0;i<5;i++)dots[gy+i]=dots[gy+i].slice(0,gx)+D[i]+dots[gy+i].slice(gx+5)};
     put(6,0);put(2,6);put(10,6);
-    /* all three icons share one 17x11 box: ruler (lit bar with dark ticks from the top edge, like the app icon in reverse), three dots, popup window */
+    /* all four icons share one 17x11 box: ruler (lit bar with dark ticks from the top edge, like the app icon in reverse), three dots, popup window */
     var GL=[
       ['.................','.................','#################','##.#.#.#.#.#.#.##','####.###.###.####','########.########','#################','#################','#################','.................','.................'],
       dots,
-      ['#############.#.#','##############.##','#############.#.#','.................','#################','#################','#################','#################','#################','#################','#################']];
+      ['#############.#.#','##############.##','#############.#.#','.................','#################','#################','#################','#################','#################','#################','#################'],
+      ['..##...##........','.#..#.#..#.......','..#######........','#####.###########','#####.###########','#####.###########','.................','#####.###########','#####.###########','#####.###########','#####.###########']];
     var cols,rows,cell,img,jit,sp,R,gl,raf=0,last=0,seen=true,tx=-99,ty=-99,px=-99,py=-99,pc=[150,170,200],rt,
-        hv=[0,0,0],ht=[0,0,0];
+        hv=[0,0,0,0],ht=[0,0,0,0];
     var h=function(i){i=Math.imul(i^(i>>>16),0x45d9f3b);i=Math.imul(i^(i>>>16),0x45d9f3b);return((i^(i>>>16))>>>0)/4294967296};
     var fade=function(fy){var f=fy<.3?1:Math.max(0,1-(fy-.3)/.62);return f*f};
     var size=function(){
@@ -41,20 +42,21 @@
       jit=new Float32Array(cols*rows);for(i=0;i<jit.length;i++)jit[i]=.2+.8*Math.pow(h(i+7),.8);
       sp=[];n=Math.round(cols*rows*(soft?.0025:.0035));
       for(k=0;k<n;k++)sp.push([h(k*3+1)*cols|0,Math.pow(h(k*3+2),1.5)*rows*.62|0,h(k*3+3)*6.283,.5+h(k*5+9)*1.3,h(k*7+4)<.25?2+(h(k*11)*2|0):1,
-        app>=0?(h(k*17+5)<.85?app:(app+1+(k&1))%3):k%3,(.12+h(k*13)*.2)*(soft?.7:1)]);
-      R=Math.max(cols,rows*1.3);gl=[null,null,null];
+        app>=0?(h(k*17+5)<.85?app:(app+1+(k&1))%3):mode==='home'?k%4:k%3,(.12+h(k*13)*.2)*(soft?.7:1)]);
+      R=Math.max(cols,rows*1.3);gl=[null,null,null,null];
       if(mode==='home'){
         var hb=d.querySelector('.top').getBoundingClientRect().bottom-b.top,
-            row=Math.abs(cards[0].getBoundingClientRect().top-cards[2].getBoundingClientRect().top)<4,gy=(hb+(w<640?150:200))/cell, /* icons sit ~150px lower than the header (owner 2026-12-11) */
+            row=Math.abs(cards[0].getBoundingClientRect().top-cards[3].getBoundingClientRect().top)<4,gy=(hb+(w<640?150:200))/cell, /* icons sit ~150px lower than the header (owner 2026-12-11) */
             h1=d.querySelector('.hero h1'),lim=h1?(h1.getBoundingClientRect().top-b.top-48)/cell-6:1e9; /* but stay clear of the headline */
         gy=Math.max((hb+40)/cell+6,Math.min(gy,lim));
-        for(i=0;i<3;i++){
-          var q=cards[i].getBoundingClientRect(),cx=row?(q.left+q.width/2-b.left)/w:[.18,.5,.82][i];
-          G[i][0]=cx;G[i][1]=(gy+[2,-3,4][i])/rows;
-          gl[i]=[Math.max(2,Math.min(cols-GL[i][0].length-2,Math.round(cx*cols-GL[i][0].length/2))),Math.round(gy-GL[i].length/2)]; /* same row for all three */
+        for(i=0;i<4;i++){
+          var q=cards[i].getBoundingClientRect(),cx=row?(q.left+q.width/2-b.left)/w:[.14,.38,.62,.86][i];
+          G[i][0]=cx;G[i][1]=(gy+[2,-3,4,-1][i])/rows;G[i][2]=.165;G[i][4]=1;
+          gl[i]=[Math.max(2,Math.min(cols-GL[i][0].length-2,Math.round(cx*cols-GL[i][0].length/2))),Math.round(gy-GL[i].length/2)]; /* same row for all four */
         }
       }else if(app>=0){
-        var s=slot.getBoundingClientRect(),sx=(s.left+s.width/2-b.left)/w,sy=(s.top+s.height/2-b.top)/cell,o=[(app+1)%3,(app+2)%3],tr=sx>.5?[.05,.3]:[.04,.96];
+        var s=slot.getBoundingClientRect(),sx=(s.left+s.width/2-b.left)/w,sy=(s.top+s.height/2-b.top)/cell,o=app>2?[0,1]:[(app+1)%3,(app+2)%3],tr=sx>.5?[.05,.3]:[.04,.96];
+        if(app>2)G[2][4]=0;
         G[app]=[sx,(sy+3)/rows,w<640?.34:.27,COL[app],1.2];
         G[o[0]]=[tr[0],.02,.13,COL[o[0]],.16];G[o[1]]=[tr[1],0,.13,COL[o[1]],.13];
         gl[app]=[Math.max(2,Math.min(cols-19,Math.round(sx*cols-8.5))),Math.round(sy-5.5)];
@@ -62,19 +64,19 @@
     };
     var draw=function(t){
       var a=img.data,s=t*.001,gs=[],g,q,y,X,i,o,r,gr,b,e,dx,dy,L,f,k,rr,col;
-      for(g=0;g<3;g++){q=G[g];rr=q[2]*R*(1+.25*hv[g]);
+      for(g=0;g<4;g++){q=G[g];rr=q[2]*R*(1+.25*hv[g]);
         gs.push([(q[0]+Math.sin(s*.11+g*2.1)*.035)*cols,(q[1]+Math.cos(s*.09+g*1.3)*.05)*rows,2/(rr*rr),q[3],q[4]*(1+.7*hv[g])])}
       for(y=0;y<rows;y++){
         f=fade(y/rows);
         for(X=0;X<cols;X++){
           r=gr=b=0;
-          for(g=0;g<3;g++){q=gs[g];dx=X-q[0];dy=y-q[1];e=Math.exp(-(dx*dx+dy*dy)*q[2])*q[4];r+=e*q[3][0];gr+=e*q[3][1];b+=e*q[3][2]}
+          for(g=0;g<4;g++){q=gs[g];dx=X-q[0];dy=y-q[1];e=Math.exp(-(dx*dx+dy*dy)*q[2])*q[4];r+=e*q[3][0];gr+=e*q[3][1];b+=e*q[3][2]}
           i=y*cols+X;o=i*4;L=Math.max(r,gr,b);
           k=L>1?Math.round(Math.min(1,L/255)*jit[i]*f*7)/7*255/L*.36:0;
           a[o]=18+r*k;a[o+1]=18+gr*k;a[o+2]=20+b*k;a[o+3]=255;
         }
       }
-      for(g=0;g<3;g++){ /* app icons in lit cells */
+      for(g=0;g<4;g++){ /* app icons in lit cells */
         if(!gl[g])continue;
         col=G[g][3];var P=GL[g],ox=gl[g][0],oy=gl[g][1],lv=.8+.35*hv[g];
         for(y=0;y<P.length;y++)for(X=0;X<P[y].length;X++){
@@ -105,13 +107,13 @@
       raf=requestAnimationFrame(frame);
       if(t-last<step)return;
       var dt=last?Math.min(t-last,100):step,ez=1-Math.exp(-dt/130);last=t;
-      for(var g=0;g<3;g++)hv[g]+=(ht[g]-hv[g])*ez;
+      for(var g=0;g<4;g++)hv[g]+=(ht[g]-hv[g])*ez;
       var pd=0;
       if(tx>-50){
         px=px<-50?tx:px+(tx-px)*ez;py=py<-50?ty:py+(ty-py)*ez;
-        var wt=[0,0,0],sw=0,j; /* blend toward the nearest (and strongest) bloom's colour */
-        for(g=0;g<3;g++){var gx=G[g][0]*cols;wt[g]=Math.exp(-Math.pow((px-gx)/(cols*.12),2))*G[g][4];sw+=wt[g]}
-        for(j=0;j<3;j++){var tc=0;for(g=0;g<3;g++)tc+=G[g][3][j]*wt[g]/(sw||1);pc[j]+=(tc-pc[j])*ez;pd=Math.max(pd,Math.abs(tc-pc[j]))}
+        var wt=[0,0,0,0],sw=0,j; /* blend toward the nearest (and strongest) bloom's colour */
+        for(g=0;g<4;g++){var gx=G[g][0]*cols;wt[g]=Math.exp(-Math.pow((px-gx)/(cols*.12),2))*G[g][4];sw+=wt[g]}
+        for(j=0;j<3;j++){var tc=0;for(g=0;g<4;g++)tc+=G[g][3][j]*wt[g]/(sw||1);pc[j]+=(tc-pc[j])*ez;pd=Math.max(pd,Math.abs(tc-pc[j]))}
       }else px=py=-99;
       if(!RM.matches){draw(t);return}
       /* reduced motion: the field stays on its still frame; only the cursor glow moves, with the same easing,
@@ -175,6 +177,12 @@
         ['s-p3 dim',1000,'.k3 .cta'],['s-p3 dim code',1900,0,1],['s-p3 dim code',650,'.k3 .x'],['code',800,0,1],['',500],
         ['s-gp dim',1600,[148,74]],['s-gp dim g2 sw',1400,[102,74]],['s-gp dim g2',650,[148,74]],['s-gp dim g3 sw',1600,[102,74]],
         ['s-gp dim g3',650,'.pgp .ca'],['dim g3',550,0,1],['',600]],
+    /* Gift Cards: design, amount and message fill the card in, then the recipient's gift page. gc2 (its own page) adds the send date and Copy Code. */
+    gc:[['g1',1200,[214,172]],['g1',650,'.gc-s2'],['g2',1200,0,1],['g2',650,'.gc-s0'],['g0',1200,0,1],['g0',650,'.gc-a2'],['g0 a50',900,0,1],
+        ['g0 a50',650,'.gc-f1'],['g0 a50 ty',2100,0,1],['g0 a50 ty',650,'.gc-b'],['g0 a50 ty',300,0,1],['g0 a50 ty rc',3000,[222,168]]],
+    gc2:[['g1',1200,[214,172]],['g1',650,'.gc-s2'],['g2',1200,0,1],['g2',650,'.gc-s0'],['g0',1200,0,1],['g0',650,'.gc-a2'],['g0 a50',900,0,1],
+        ['g0 a50',650,'.gc-f1'],['g0 a50 ty',2100,0,1],['g0 a50 ty',650,'.gc-f2'],['g0 a50 ty cal',900,0,1],['g0 a50 ty cal',650,'.gc-dy'],['g0 a50 ty cal dt',700,0,1],['g0 a50 ty dt',900],
+        ['g0 a50 ty dt',650,'.gc-b'],['g0 a50 ty dt',300,0,1],['g0 a50 ty dt rc',2400,[222,168]],['g0 a50 ty dt rc',650,'.gc-cp'],['g0 a50 ty dt rc cp',1900,0,1]],
     /* Size Charts page only: Find My Size. Type height and weight, pick Female, Show My Size,
        S/M/L cards with fit bars, row M marked Your Size, form folds into the one-line summary */
     fms:[['',1100,[234,204]],['',650,'.fm-fh .fm-in'],['fs-fh',200,0,1],['fs-fh fs-h',900],
@@ -187,7 +195,7 @@
         ['oc1 pg',1500,0,1],['oc1 pg',650,'.ods-pg .ods-d2'],['oc2 pg',1400,0,1],['oc2 pg',650,'.ods-pg .ods-d3'],
         ['oc3 pg',1500,0,1],['oc3 pg',650,'.ods-pg .ods-d0'],['oc0 pg',1100,0,1],['oc0 pg shp sh18',200,[226,200]],['oc0 pg shp sh23',200],['oc0 pg shp sh26',200],['oc0 pg shp sh37',200],['oc0 pg shp sh3',200],['oc0 pg shp sh55',200],['oc0 pg shp sh38',200],['oc0 pg shp sh39',200],['oc0 pg shp sh9',200],['oc0 pg shp sh30',200],['oc0 pg shp sh12',200],['oc0 pg shp sh11',200],['oc0 pg shp sh25',200],['oc0 pg shp sh51',200],['oc0 pg shp sh44',200],['oc0 pg shp sh4',200],['oc0 pg shp sh52',200],['oc0 pg shp sh28',200],['oc0 pg shp sh33',200],['oc0 pg shp sh56',200],['oc0 pg shp sh27',200],['oc0 pg shp sh31',200],['oc0 pg shp sh46',200],['oc0 pg shp sh0',200],['oc0 pg shp sh42',200],['oc0 pg shp sh8',200],['oc0 pg shp sh45',200],['oc0 pg shp sh43',200],['oc0 pg shp sh17',200],['oc0 pg shp sh10',200],['oc0 pg shp sh14',200],['oc0 pg shp sh2',200],['oc0 pg shp sh40',200],['oc0 pg shp sh53',200],['oc0 pg shp sh22',200],['oc0 pg shp sh1',200],['oc0 pg shp sh16',200],['oc0 pg shp sh49',200],['oc0 pg shp sh34',200],['oc0 pg shp sh19',200],['oc0 pg shp sh5',200],['oc0 pg shp sh57',200],['oc0 pg shp sh15',200],['oc0 pg shp sh47',200],['oc0 pg shp sh7',200],['oc0 pg shp sh48',200],['oc0 pg shp sh6',200],['oc0 pg shp sh13',200],['oc0 pg shp sh54',200],['oc0 pg shp sh20',200],['oc0 pg shp sh29',200],['oc0 pg shp sh21',200],['oc0 pg shp sh50',200],['oc0 pg shp sh32',200],['oc0 pg shp sh41',200],['oc0 pg shp sh36',200],['oc0 pg shp sh35',200],['oc0 pg shp sh24',200],['oc0 pg',700],['oc0',1000,[214,176]]]
   };
-  var STILL={sc:'open cn u-cm hl-on',od:'c1 pat',wp:'s-p1 dim',wp2:'s-p1 dim',fms:'fs-h fs-w fs-x fs-res fs-hl fs-fold',ods:'oc1 pg'};
+  var STILL={sc:'open cn u-cm hl-on',od:'c1 pat',wp:'s-p1 dim',wp2:'s-p1 dim',fms:'fs-h fs-w fs-x fs-res fs-hl fs-fold',ods:'oc1 pg',gc:'g0 a50 ty',gc2:'g0 a50 ty dt'};
   each('[data-scene]',function(v){
     var n=v.dataset.scene,S=SEQ[n],ui=v.querySelector('.ui'),i=0,tm=0,on=0,seen=0,pt=0;
     if(!S||!ui)return;
@@ -439,4 +447,23 @@
   if(d.fonts&&d.fonts.ready)d.fonts.ready.then(size);
   addEventListener('load',size);
   (RM.addEventListener?RM.addEventListener.bind(RM,'change'):RM.addListener.bind(RM))(function(){if(RM.matches){on=1;powered=true;amp=at=0;draw()}});
+})();
+
+/* Silent product loops [data-loop]: loaded when near, played only on screen; reduced motion keeps the still until Play is pressed. */
+(function(){
+  var d=document,RM=matchMedia('(prefers-reduced-motion: reduce)'),IO='IntersectionObserver'in window;
+  [].forEach.call(d.querySelectorAll('video[data-loop]'),function(v){
+    var b=d.createElement('button'),seen=!IO,choice=null;
+    b.type='button';b.className='loop-btn';
+    b.innerHTML='<svg class="p0" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 1.500h3v11h-3zM8.500 1.500h3v11h-3z"/></svg><svg class="p1" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.200v11.600L12.500 7z"/></svg>';
+    var wants=function(){return choice===null?!RM.matches:choice},
+      sync=function(){
+        if(RM.matches&&choice===null&&v.dataset.still)v.poster=v.dataset.still;
+        b.setAttribute('aria-pressed',String(!wants()));b.setAttribute('aria-label',(wants()?'Pause':'Play')+' the animation');
+        if(wants()&&seen&&!d.hidden){v.muted=true;var p=v.play();if(p)p.catch(function(){})}else v.pause()};
+    b.addEventListener('click',function(){choice=!wants();sync()});
+    v.after(b);
+    if(IO)new IntersectionObserver(function(en){seen=en[0].isIntersecting;sync()},{threshold:.3}).observe(v);
+    d.addEventListener('visibilitychange',sync);if(RM.addEventListener)RM.addEventListener('change',sync);sync();
+  });
 })();
