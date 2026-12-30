@@ -1,6 +1,6 @@
 # World Apps
 
-> World Apps makes small Shopify apps for online stores: World Size Charts, World Option Dots and World Popups. The apps are made by Family Parks LLC. Each app has a Free plan; paid plans are priced in US dollars.
+> World Apps makes small Shopify apps for online stores: World Size Charts, World Option Dots and World Popups. The apps are made by Family Parks LLC. Each app has a Free plan, offered only on store platforms that allow free apps, such as Shopify and Wix, once the app opens there; paid plans are priced in US dollars.
 
 ## Apps
 
