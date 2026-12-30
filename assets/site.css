@@ -654,6 +654,11 @@ a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
 .pf-i svg.wm-wix{width:36px;height:36px;margin-block:-5px}
 @media (max-width:560px){.pf{grid-template-columns:1fr;gap:8px}.pf li:first-child{grid-column:auto}.pf-i{min-height:56px;padding:10px 16px}}
 .pf-i svg{margin-inline:10px}.pf-i svg.wm-woo{margin-inline:0}.pf-i svg.wm-wix{margin-inline:5px}
+/* Six platforms: even rows of three, then two, then one */
+.pf.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.pf.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.pf.six{grid-template-columns:1fr}}
+.pf-i svg.wm-oc{width:36px;height:36px;margin:-5px 5px}
 /* Home hero: headline and lead in two long lines, sitting lower (owner 2026-12-11) */
 @media (min-width:900px){
   .home .hero{padding-bottom:clamp(28px,5vh,64px)}
