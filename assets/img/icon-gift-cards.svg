@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200">
+  <title>World Gift Cards</title>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6ea"/>
+      <stop offset="1" stop-color="#ffd3a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1200" fill="url(#ground)"/>
+  <g transform="scale(4.6875)">
+    <rect x="42" y="92" width="172" height="108" rx="10"/>
+    <path d="M96 92v108M42 137h172" fill="none" stroke="#ffe6c8" stroke-width="5"/>
+    <path d="M92 86C64 88 56 80 62 64c5-14 22-8 30 22zM100 86c28 2 36-6 30-22-5-14-22-8-30 22z" fill="none" stroke="#000" stroke-width="13" stroke-linejoin="round"/>
+  </g>
+</svg>
