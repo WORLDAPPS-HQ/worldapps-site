@@ -1092,6 +1092,10 @@ a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
 .bsw-02 .b-st{display:flex;align-items:center;gap:8px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 .bsw-02 .b-st::before{content:"";width:7px;height:7px;background:rgb(var(--a));box-shadow:0 0 8px 1px rgba(var(--a),.6)}
 .bsw-02 .lv .hd.b-st::before{display:none}
+/* An app that is not open yet: empty days, no glow */
+.bsw-02 .wk.off i,.bsw-02 .run .wk.off i:last-child{background:var(--rule2);opacity:1;box-shadow:none;animation:none}
+.bsw-02 .b-st.off{color:var(--mute)}
+.bsw-02 .b-st.off::before,.bsw-02 .run .b-st.off::before{background:var(--rule2);box-shadow:none;animation:none}
 .bsw-02 .up{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin-top:22px}
 .bsw-02 .rail{position:relative;height:14px;background:linear-gradient(var(--rule2),var(--rule2)) center/100% 2px no-repeat}
 .bsw-02 .rail i{position:absolute;inset:0;opacity:0}
