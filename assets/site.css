@@ -1066,6 +1066,11 @@ a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
 .bsw-02 .pt td>small{display:block;margin-top:6px;font-size:.8125rem;color:var(--mute)}
 .bsw-02 .pt td>small.trial{color:rgb(var(--a))}
 .bsw-02 .pt th:first-child,.bsw-02 .pt td:first-child{padding-left:0}
+/* Gift Cards has five plans: Max and Enterprise continue on a second line with their own names */
+.bsw-02 .pt-g tr:first-child{border-bottom:0}
+.bsw-02 .pt-g tr:last-child td{padding-top:4px}
+.bsw-02 .pt-g:hover tr{background:rgba(var(--a),.06)}
+.bsw-02 .pt-n{display:block;margin-bottom:10px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .bsw-02 .pt-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:12px}
 .bsw-02 .pt-links a{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--soft);font-size:.875rem;transition:color .15s var(--ease)}
 .bsw-02 .pt-links a::after{content:"";position:absolute;left:0;right:14px;bottom:11px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .2s var(--ease)}
@@ -1150,12 +1155,19 @@ a.pf-i.live:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
   .bsw-02 .pt th,.bsw-02 .pt td{padding:12px 8px 12px 0}
   .bsw-02 .pt thead th{padding-bottom:12px}
   .bsw-02 .pt td b{font-size:1.1875rem}
+  .bsw-02 .pt-g tr:first-child{padding-bottom:0}
+  .bsw-02 .pt-n{letter-spacing:.06em}
   /* live board */
   .bsw-02 .lv{grid-template-columns:minmax(0,1fr) auto}
   .bsw-02 .lv .stc{display:none}
   .bsw-02 .wk{grid-template-columns:repeat(7,12px);gap:4px}
   .bsw-02 .wk i,.bsw-02 .wk.days span{width:12px;height:12px}
   .bsw-02 .wk.days span{height:auto}
+}
+@media (max-width:370px){
+  .bsw-02 .pt thead tr,.bsw-02 .pt tbody tr{grid-template-columns:minmax(0,.62fr) minmax(0,1fr) minmax(0,1fr)}
+  .bsw-02 .pt td b{font-size:1.0625rem}
+  .bsw-02 .pt td b small{font-size:.75rem}
 }
 @keyframes bsw2-drop{0%{opacity:0;transform:translateY(0)}4%{opacity:1}34%{opacity:1;transform:translateY(100%)}40%,100%{opacity:0;transform:translateY(100%)}}
 @keyframes bsw2-drop2{0%,36%{opacity:0;transform:translateY(0)}40%{opacity:1}70%{opacity:1;transform:translateY(100%)}76%,100%{opacity:0;transform:translateY(100%)}}
